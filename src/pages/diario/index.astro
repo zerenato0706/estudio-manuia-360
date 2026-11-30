@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { formatarData, isoData } from '../../lib/datas';
+
+const posts = (await getCollection('diario', (p) => !p.data.rascunho)).sort(
+  (a, b) => b.data.data.getTime() - a.data.data.getTime(),
+);
+---
+
+<BaseLayout
+  title="Diário de campo"
+  description="Diário de campo do Estúdio Manuia 360: saídas a campo, bastidores de projetos e imagens do agro em Ribeirão Preto e região."
+>
+  <header class="container page-header">
+    <span class="kicker">Diário de campo</span>
+    <h1>Diário de campo</h1>
+    <p>Saídas a campo, bastidores de projetos e o que está acontecendo nas lavouras da região.</p>
+  </header>
+
+  <ul class="container posts">
+    {
+      posts.map((p) => (
+        <li>
+          <a href={`/diario/${p.id}/`}>
+            <Picture
+              src={p.data.capa}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[480, 960]}
+              sizes="(max-width: 760px) 100vw, 40vw"
+            />
+            <div>
+              <time datetime={isoData(p.data.data)}>{formatarData(p.data.data)}</time>
+              <h2>{p.data.title}</h2>
+              <p class="muted">{p.data.description}</p>
+            </div>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ContactCta />
+</BaseLayout>
+
+<style>
+  .posts {
+    list-style: none;
+    margin: 0 auto;
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .posts a {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    align-items: center;
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .posts a:hover h2 {
+    color: var(--accent-light);
+  }
+
+  .posts :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  time {
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+  }
+
+  h2 {
+    margin-top: 0.5rem;
+    font-size: 2rem;
+  }
+
+  @media (max-width: 760px) {
+    .posts a {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -190,6 +190,14 @@ Como a Hostinger deve ser cancelada, o subdomínio dos tours **não** fica nela.
 
 **Antes de decidir:** o usuário entra no painel da Hostinger (ele mesmo faz o login, no navegador). Pelo gerenciador de arquivos, levantamos a lista de **todos** os tours do servidor e o tamanho de cada pasta, e baixamos uma cópia de segurança completa do site antigo.
 
+**Inventário (2026-11-30):**
+- **23 tours publicados** no site antigo (12 na home e mais 11 no "Mostrar mais"). Todos já estão no site novo, com página própria.
+- **Tours de teste não publicados:** existem outras pastas na Hostinger, criadas para apresentações a clientes.
+  - **Decisão do usuário:** mantê-los acessíveis **por algum tempo**, porque os links foram enviados a clientes.
+  - Na migração, eles vão para o mesmo lugar dos tours publicados, **com o mesmo endereço** (`/<pasta>/index.htm`).
+  - Não aparecem na galeria, no menu nem no sitemap, e recebem `noindex` para não aparecer no Google.
+  - O usuário define depois até quando ficam no ar.
+
 ## 9. Regras de conteúdo e direitos
 
 - **Café:** nenhuma foto até o lançamento do livro, por pedido da autora. A página mostra só "em produção".

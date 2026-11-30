@@ -25,7 +25,7 @@ fotos:
 rascunho: false
 ---
 
-Este projeto começou de um jeito inesperado. A autora Larizí Srobíra, que é de Ribeirão Preto e hoje mora nos Estados Unidos, encontrou uma das minhas fotografias num banco de imagens internacional. Quando viu que eu também era da região, entrou em contato para conversar sobre um livro que estava preparando: uma obra bilíngue, em português e inglês, sobre a cana-de-açúcar no Brasil.
+Este projeto começou de um jeito inesperado. A autora Larizí Srobíra encontrou uma das minhas fotografias num banco de imagens internacional e, ao ver que eu era da região de Ribeirão Preto, entrou em contato para conversar sobre um livro que estava preparando: uma obra bilíngue, em português e inglês, sobre a cana-de-açúcar no Brasil.
 
 ## Do alto e de perto
 

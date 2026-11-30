@@ -24,8 +24,8 @@ fotos:
     alt: Colhedora de cana e trator com transbordo trabalhando lado a lado no canavial ao fim da tarde
     legenda: Colhedora e transbordo em operação
   - src: ../../assets/fotos/culturas/cana-de-acucar/panorama-cana-por-do-sol-e-rio.jpg
-    alt: Panorama de canavial verde cortado por um carreador de terra vermelha até a represa, sob céu de fim de tarde
-    legenda: Canaviais e represa ao entardecer
+    alt: Panorama de canavial verde cortado por um carreador de terra vermelha até o rio, sob céu de fim de tarde
+    legenda: Canaviais e rio ao entardecer
   - src: ../../assets/fotos/culturas/cana-de-acucar/04-lavoura-curvas-de-nivel-represa.jpg
     alt: Vista aérea de lavoura de cana em curvas de nível contornando um pequeno lago e uma faixa de mata
     legenda: Curvas de nível, água e mata preservada
@@ -42,14 +42,14 @@ fotos:
     alt: Detalhe em close do colmo da cana-de-açúcar com a gema brotando no nó
     legenda: A gema, de onde nasce a nova cana
   - src: ../../assets/fotos/culturas/cana-de-acucar/panorama-curvas-de-nivel-e-represa.jpg
-    alt: Panorama de lavouras de cana em curvas de nível ao redor de uma represa
-    legenda: Curvas de nível e represa
+    alt: Panorama aéreo de lavoura de cana em curvas de nível ao redor de um pequeno lago, cercada de mata, em Sales Oliveira (SP)
+    legenda: Curvas de nível em Sales Oliveira (SP)
   - src: ../../assets/fotos/culturas/cana-de-acucar/panorama-rio-entre-canaviais-por-do-sol.jpg
-    alt: Panorama de rio correndo entre canaviais ao pôr do sol
-    legenda: Rio entre canaviais ao pôr do sol
+    alt: Panorama do Rio Tietê entre canaviais ao pôr do sol, em Bariri (SP)
+    legenda: Rio Tietê ao pôr do sol, Bariri (SP)
   - src: ../../assets/fotos/culturas/cana-de-acucar/panorama-rio-tiete-e-canaviais.jpg
-    alt: Panorama do rio Tietê com canaviais nas margens
-    legenda: Rio Tietê e canaviais
+    alt: Panorama aéreo do Rio Tietê com mata ciliar e canaviais nas margens, em Bariri (SP)
+    legenda: Rio Tietê e canaviais, Bariri (SP)
 ---
 
 *Brasil – O Poder da Cana-de-Açúcar* é um livro bilíngue, em português e inglês, da autora Larizí Srobíra, que apresenta a cadeia da cana-de-açúcar no Brasil: a paisagem, a lavoura, a colheita e as pessoas por trás de uma das culturas mais importantes do país.

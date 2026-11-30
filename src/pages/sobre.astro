@@ -7,6 +7,7 @@ import ContactCta from '../components/ContactCta.astro';
 import { site } from '../config/site';
 // Provisória: trocar pela foto do José Renato em campo (com o drone) quando ela chegar.
 import foto from '../assets/fotos/culturas/cana-de-acucar/panorama-cana-por-do-sol-e-rio.jpg';
+import retrato from '../assets/fotos/sobre/jose-renato-slompo.jpg';
 ---
 
 <BaseLayout
@@ -23,7 +24,7 @@ import foto from '../assets/fotos/culturas/cana-de-acucar/panorama-cana-por-do-s
   <div class="container">
     <Picture
       src={foto}
-      alt="Panorama de canavial cortado por um carreador até a represa, sob céu de fim de tarde"
+      alt="Panorama de canavial cortado por um carreador até o rio, sob céu de fim de tarde"
       formats={['avif', 'webp']}
       widths={[640, 1024, 1600]}
       sizes="(max-width: 1280px) 100vw, 1200px"
@@ -66,6 +67,14 @@ import foto from '../assets/fotos/culturas/cana-de-acucar/panorama-cana-por-do-s
     </div>
 
     <aside class="sobre__aside">
+      <Picture
+        src={retrato}
+        alt="Retrato de José Renato Slompo, fotógrafo do Estúdio Manuia 360"
+        formats={['avif', 'webp']}
+        widths={[400, 800]}
+        sizes="(max-width: 900px) 100vw, 400px"
+        class="sobre__retrato"
+      />
       <GoogleRating />
       <p class="muted">
         Atendimento em Ribeirão Preto e região. Deslocamento para outras cidades é orçado à parte.
@@ -98,6 +107,15 @@ import foto from '../assets/fotos/culturas/cana-de-acucar/panorama-cana-por-do-s
   .sobre__aside {
     display: grid;
     gap: 1.25rem;
+  }
+
+  .sobre__aside :global(.sobre__retrato) {
+    width: 100%;
+    max-width: 400px;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius);
   }
 
   @media (max-width: 900px) {

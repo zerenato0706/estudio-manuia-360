@@ -48,7 +48,7 @@ docs/superpowers/       documento de design e plano de construção
 - [ ] Fotos de soja, amendoim e outras culturas (`publicado: true` só com 8+ fotos)
 - [ ] Foto do José Renato em campo (Sobre e Serviços) e fotos de bastidor
 - [ ] Fotos da indústria (Hidrodomi) e da logística
-- [ ] Capas dos tours 360 (miniaturas do site antigo)
+- [x] Capas dos tours 360 (miniaturas do site antigo)
 - [ ] Chave do Web3Forms em `src/config/site.ts` (`formAccessKey`) para ativar o formulário
 - [ ] Depoimentos (Larizi, Hidrodomi, Sarandi, FCFRP-USP) e trechos das avaliações do Google em `site.depoimentos`
 - [ ] Token do Cloudflare Web Analytics (opcional)

@@ -26,7 +26,7 @@ test('texto de projeto em produção não pode ter imagem', () => {
 test('no celular o tour não é baixado escondido: iframe sem src até o script decidir', () => {
   const iframe = loadPage('/tours/hidrodomi/')('main iframe');
   expect(iframe.attr('src')).toBeUndefined();
-  expect(iframe.attr('data-src')).toBe('https://estudiomanuia360.com.br/hidrodomi/index.htm');
+  expect(iframe.attr('data-src')).toBe('https://tours.estudiomanuia360.com.br/hidrodomi/index.htm');
 });
 
 test('imagens de compartilhamento ficam abaixo de 200 KB (limite do WhatsApp ~300 KB)', () => {

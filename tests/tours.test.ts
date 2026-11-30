@@ -20,18 +20,18 @@ test('índice agrupa os tours por setor, cada grupo com título', () => {
 
 test('tour com endereço antigo em http://www também usa o endereço padrão https', () => {
   expect(loadPage('/tours/3r-odontologia/')('main iframe').attr('data-src')).toBe(
-    'https://estudiomanuia360.com.br/3rodontologia_tour360/index.htm',
+    'https://tours.estudiomanuia360.com.br/3rodontologia_tour360/index.htm',
   );
 });
 
-test('página do tour embute o tour antigo com acesso em tela cheia', () => {
+test('página do tour embute o tour do R2 com acesso em tela cheia', () => {
   const h = loadPage('/tours/hidrodomi/');
   const iframe = h('main iframe');
-  expect(iframe.attr('data-src')).toBe('https://estudiomanuia360.com.br/hidrodomi/index.htm');
+  expect(iframe.attr('data-src')).toBe('https://tours.estudiomanuia360.com.br/hidrodomi/index.htm');
   expect(iframe.attr('title')).toMatch(/Hidrodomi/);
   expect(iframe.attr('loading')).toBe('lazy');
   expect(iframe.attr('allow')).toContain('fullscreen');
-  expect(h('main a[target="_blank"][href="https://estudiomanuia360.com.br/hidrodomi/index.htm"]').text()).toMatch(/tela cheia/i);
+  expect(h('main a[target="_blank"][href="https://tours.estudiomanuia360.com.br/hidrodomi/index.htm"]').text()).toMatch(/tela cheia/i);
 });
 
 test('cada tour tem contexto e contato', () => {

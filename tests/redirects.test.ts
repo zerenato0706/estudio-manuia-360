@@ -1,7 +1,21 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { expect, test } from 'vitest';
 import { loadPage, readDist } from './helpers/dist';
+import { regrasRedirectTours } from '../src/lib/redirects';
+import teste from '../src/config/tours-teste.json';
 
-test('endereços antigos redirecionam com 301', () => {
+const BASE = 'https://tours.estudiomanuia360.com.br';
+
+/** tourPath de cada tour publicado (src/content/tours/*.md). */
+function pastasPublicadas(): string[] {
+  const dir = 'src/content/tours';
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.md'))
+    .map((f) => readFileSync(join(dir, f), 'utf8').match(/^tourPath:\s*(\S+)\s*$/m)![1]);
+}
+
+test('endereços antigos das páginas redirecionam com 301', () => {
   const r = readDist('_redirects');
   for (const [from, to] of [
     ['/tour360/', '/tours/'],
@@ -15,4 +29,42 @@ test('endereços antigos redirecionam com 301', () => {
 
 test('a home leva o antigo /#contato para /contato/', () => {
   expect(loadPage('/')('script').text()).toContain("location.hash === '#contato'");
+});
+
+test('gera duas regras por pasta: com splat e sem barra final', () => {
+  expect(regrasRedirectTours(['hidrodomi'], BASE)).toEqual([
+    `/hidrodomi/* ${BASE}/hidrodomi/:splat 301`,
+    `/hidrodomi ${BASE}/hidrodomi/index.htm 301`,
+  ]);
+});
+
+test('lista de tours de teste tem as 6 pastas combinadas', () => {
+  expect(teste).toEqual([
+    'cafebazilli',
+    'edificioaquarela',
+    'gamtransportes',
+    'hidrodomi360',
+    'rdrtransportes',
+    'tour360_spinagro',
+  ]);
+});
+
+test('_redirects cobre as 29 pastas (23 publicadas + 6 testes) e o wp-content/uploads', () => {
+  const r = readDist('_redirects');
+  const publicadas = pastasPublicadas();
+  expect(publicadas.length + teste.length).toBe(29);
+  for (const p of [...publicadas, ...teste]) {
+    expect(r).toContain(`/${p}/* ${BASE}/${p}/:splat 301`);
+    expect(r).toContain(`/${p} ${BASE}/${p}/index.htm 301`);
+  }
+  expect(r).toContain(`/wp-content/uploads/* ${BASE}/wp-content/uploads/:splat 301`);
+  // Limite do Cloudflare Pages: 100 regras dinâmicas (com * ou :placeholder).
+  const dinamicas = r.split('\n').filter((l) => !l.startsWith('#') && /[*:]/.test(l.split(/\s+/)[0] ?? ''));
+  expect(dinamicas.length).toBeLessThanOrEqual(100);
+});
+
+test('public/_redirects está atualizado com o gerador', () => {
+  // Se falhar: rode `npm run redirects` e faça o commit do arquivo.
+  expect(readFileSync('public/_redirects', 'utf8')).toBe(readDist('_redirects'));
+  expect(readFileSync('public/_redirects', 'utf8')).toContain('/fcfrpusp/*');
 });

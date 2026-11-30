@@ -11,7 +11,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "test": "npm run build && vitest run",
-    "check:images": "node scripts/check-images.mjs"
+    "check:images": "node scripts/check-images.mjs",
+    "redirects": "node scripts/gerar-redirects.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

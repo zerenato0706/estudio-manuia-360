@@ -6,6 +6,9 @@
   --accent: #c0673a;
   --accent-light: #d98a5c;
   --line: #34302a;
+  /* Botões: tom mais escuro do terracota para o texto branco ter contraste AA (≥ 4,5:1). */
+  --btn-bg: #a9552b;
+  --btn-bg-hover: #9c4c27;
 
   --font-title: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -132,7 +135,7 @@ a:hover {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  background: var(--accent);
+  background: var(--btn-bg);
   color: #fff;
   padding: 0.85rem 1.5rem;
   font-size: 0.8125rem;
@@ -140,14 +143,14 @@ a:hover {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--btn-bg);
   border-radius: 2px;
   transition: background 0.2s, border-color 0.2s;
 }
 
 .btn:hover {
-  background: var(--accent-light);
-  border-color: var(--accent-light);
+  background: var(--btn-bg-hover);
+  border-color: var(--btn-bg-hover);
   color: #fff;
 }
 

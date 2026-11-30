@@ -1,6 +1,51 @@
 # Estúdio Manuia 360 — site
 
 Site do Estúdio Manuia 360 (Ribeirão Preto/SP): fotografia, vídeo e tour 360° para o agronegócio e a indústria.
+Projetado e construído do zero com [Astro](https://astro.build) e Claude Code.
+
+## Destaques técnicos
+
+- **Site estático** (Astro 7, TypeScript estrito), publicado no Cloudflare Pages.
+- **Lighthouse no celular:** 96–100 em desempenho e 100 em acessibilidade, boas práticas e SEO.
+- **Imagens otimizadas automaticamente:** AVIF/WebP em vários tamanhos, carregamento sob demanda, imagem de compartilhamento 1200×630 por página.
+- **Conteúdo em Markdown com esquema validado:** culturas, projetos, tours e posts. As regras de direitos de imagem estão no código (`src/lib/regras.ts`): o build falha se, por exemplo, alguém colocar fotos no projeto do café antes do lançamento do livro.
+- **SEO local:** dados estruturados `ProfessionalService` (com área de atendimento, sem endereço) e `Book`, sitemap, canonical e Open Graph.
+- **Acessível:** menu com teclado e leitor de tela, galeria com ampliação em `<dialog>` (setas, Esc, foco devolvido), contraste AA verificado por teste.
+- **Sem cookies:** sem banner de cookies; analytics opcional e sem cookies (Cloudflare Web Analytics).
+- **81 testes** (Vitest + Cheerio) rodando sobre o HTML gerado: SEO de cada página, cópia obrigatória, regras de conteúdo, redirecionamentos e contraste.
+
+## Comandos
+
+| Comando | O que faz |
+|---|---|
+| `npm install` | Instala as dependências |
+| `npm run dev` | Site local em http://localhost:4321 |
+| `npm test` | Verifica as imagens, gera o site e roda os testes |
+| `npm run build` | Gera o site em `dist/` |
+
+## Estrutura
+
+```
+src/config/site.ts      dados fixos (contatos, frases, Google, chaves)
+src/content/            textos: culturas, projetos, tours, diario
+src/assets/fotos/       fotos (versões web, nunca originais)
+src/pages/              páginas e rotas
+src/components/         galeria, cabeçalho, rodapé, SEO, tour 360…
+src/lib/                regras de conteúdo, menu, dados estruturados
+tests/                  testes sobre o HTML gerado
+docs/superpowers/       documento de design e plano de construção
+```
+
+## Pendências de conteúdo
+
+- [ ] Revisar todos os textos (serviços, cana, livro, sobre, diário, descrições dos tours)
+- [ ] Fotos de soja, amendoim e outras culturas (`publicado: true` só com 8+ fotos)
+- [ ] Foto do José Renato em campo (Sobre e Serviços) e fotos de bastidor
+- [ ] Fotos da indústria (Hidrodomi) e da logística
+- [ ] Capas dos tours 360 (miniaturas do site antigo)
+- [ ] Chave do Web3Forms em `src/config/site.ts` (`formAccessKey`) para ativar o formulário
+- [ ] Depoimentos (Larizi, Hidrodomi, Sarandi, FCFRP-USP) e trechos das avaliações do Google em `site.depoimentos`
+- [ ] Token do Cloudflare Web Analytics (opcional)
 
 ## Como publicar no Diário de campo
 

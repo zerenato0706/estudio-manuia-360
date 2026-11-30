@@ -1,0 +1,71 @@
+---
+import { site } from '../config/site';
+
+interface Props {
+  title?: string;
+  text?: string;
+}
+
+const {
+  title = 'Vamos conversar sobre o seu projeto?',
+  text = 'Conte o que você precisa mostrar — operação, área, equipamento ou instalação. Eu respondo com uma proposta.',
+} = Astro.props;
+
+const whatsapp = `${site.whatsappUrl}?text=${encodeURIComponent('Olá! Vim pelo site e gostaria de um orçamento.')}`;
+---
+
+<aside class="cta">
+  <div class="container cta__inner">
+    <div>
+      <h2>{title}</h2>
+      <p class="muted">{text}</p>
+      <p class="muted cta__promise">{site.responsePromise}.</p>
+    </div>
+    <div class="cta__actions">
+      <a class="btn" href={whatsapp}>Chamar no WhatsApp</a>
+      <a class="btn btn--ghost" href="/contato/">Outras formas de contato</a>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .cta {
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-raised);
+    padding-block: clamp(2.5rem, 6vw, 4rem);
+    margin-top: clamp(3rem, 8vw, 5rem);
+  }
+
+  .cta__inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .cta__inner h2 {
+    margin-bottom: 0.4em;
+  }
+
+  .cta__promise {
+    font-size: 0.875rem;
+    margin: 0;
+  }
+
+  .cta__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 760px) {
+    .cta__inner {
+      grid-template-columns: 1fr;
+    }
+    .cta__actions {
+      justify-content: flex-start;
+    }
+  }
+</style>

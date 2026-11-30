@@ -1,14 +1,269 @@
 ---
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import GoogleRating from '../components/GoogleRating.astro';
+import ContactCta from '../components/ContactCta.astro';
 import { site } from '../config/site';
+import hero from '../assets/fotos/culturas/cana-de-acucar/02-cana-vista-aerea-tratores-transbordos.jpg';
+
+const livro = (await getEntry('projetos', 'brasil-o-poder-da-cana-de-acucar'))!;
+const cana = (await getEntry('culturas', 'cana-de-acucar'))!;
+const faixa = ['01-cana', '04-lavoura', '07-detalhe']
+  .map((prefix) => cana.data.fotos.find((f) => f.src.src.includes(prefix)))
+  .filter((f) => f !== undefined);
+
+const servicos = [
+  {
+    href: '/servicos/fotografia-agro/',
+    title: 'Fotografia para o agro',
+    text: 'Lavouras, colheita, máquinas e pessoas, em solo e do alto — para site, relatórios, feiras e redes sociais.',
+  },
+  {
+    href: '/servicos/video-e-drone/',
+    title: 'Vídeo e imagens aéreas',
+    text: 'Captação de vídeo em solo e com drone homologado na ANAC e no DECEA.',
+  },
+  {
+    href: '/servicos/tour-virtual-360/',
+    title: 'Tour 360° e Street View',
+    text: 'Visitas virtuais de fazendas, usinas, revendas e indústrias, e fotos 360° publicadas no Google Maps.',
+  },
+  {
+    href: '/servicos/industria/',
+    title: 'Indústria e logística',
+    text: 'Instalações, processos e operação registrados com o mesmo cuidado do campo.',
+  },
+];
 ---
 
 <BaseLayout
   title="Fotografia, vídeo e tour 360° para o agro e a indústria em Ribeirão Preto"
   description="Fotografia, vídeo, imagens aéreas com drone e tour virtual 360° para o agronegócio e a indústria em Ribeirão Preto e região."
 >
-  <section class="container section">
-    <h1>{site.headline}</h1>
-    <p class="muted">{site.tagline}</p>
+  <section class="container">
+    <div class="hero">
+      <Picture
+        src={hero}
+        alt="Vista aérea da colheita mecanizada de cana-de-açúcar, com colhedora e tratores com transbordo"
+        formats={['avif', 'webp']}
+        widths={[640, 1024, 1600, 1920]}
+        sizes="(max-width: 1280px) 100vw, 1200px"
+        loading="eager"
+        fetchpriority="high"
+        class="hero__img"
+      />
+      <div class="hero__text">
+        <h1>{site.headline}</h1>
+        <p class="hero__tagline">{site.tagline}</p>
+        <a class="btn" href="/contato/">Fale comigo</a>
+      </div>
+    </div>
   </section>
+
+  <section class="container section livro">
+    <a class="livro__capa" href={`/projetos/${livro.id}/`} tabindex="-1" aria-hidden="true">
+      <Picture
+        src={livro.data.capa!}
+        alt=""
+        formats={['avif', 'webp']}
+        widths={[480, 960]}
+        sizes="(max-width: 760px) 100vw, 55vw"
+      />
+    </a>
+    <div>
+      <span class="kicker">Projeto editorial</span>
+      <h2><a href={`/projetos/${livro.id}/`}>{livro.data.title}</a></h2>
+      <p class="muted">{livro.data.resumo}</p>
+      <a class="btn btn--ghost" href={`/projetos/${livro.id}/`}>Conhecer o livro</a>
+    </div>
+  </section>
+
+  <section class="container faixa" aria-label="Fotografias da cana-de-açúcar">
+    {
+      faixa.map((f) => (
+        <a href="/portfolio/cana-de-acucar/">
+          <Picture
+            src={f.src}
+            alt={f.alt}
+            formats={['avif', 'webp']}
+            widths={[480, 800]}
+            sizes="(max-width: 760px) 100vw, 33vw"
+          />
+        </a>
+      ))
+    }
+  </section>
+  <p class="container faixa__link"><a href="/portfolio/">Ver o portfólio completo →</a></p>
+
+  <section class="container section">
+    <span class="kicker">Serviços</span>
+    <h2>Imagem para quem produz</h2>
+    <ul class="servicos">
+      {
+        servicos.map((s, i) => (
+          <li>
+            <a href={s.href}>
+              <span class="servicos__num">0{i + 1}</span>
+              <h3>{s.title}</h3>
+              <p class="muted">{s.text}</p>
+              <span class="servicos__more">Saiba mais →</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="container">
+    <GoogleRating />
+  </section>
+
+  <ContactCta />
 </BaseLayout>
+
+<script is:inline>
+  // O site antigo usava /#contato; leva para a nova página de contato.
+  if (location.hash === '#contato') location.replace('/contato/');
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    min-height: clamp(420px, 62vh, 620px);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .hero :global(.hero__img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(12, 10, 8, 0.82), rgba(12, 10, 8, 0.15) 70%),
+      linear-gradient(0deg, rgba(12, 10, 8, 0.55), rgba(12, 10, 8, 0) 50%);
+  }
+
+  .hero__text {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+  }
+
+  .hero__text h1 {
+    color: #fff;
+  }
+
+  .hero__tagline {
+    color: #ddd4c7;
+    font-size: 0.9375rem;
+    letter-spacing: 0.03em;
+    margin-bottom: 1.75rem;
+  }
+
+  .livro {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+
+  .livro :global(img) {
+    width: 100%;
+    border-radius: 3px;
+  }
+
+  .livro h2 a {
+    color: var(--text);
+    text-decoration: none;
+  }
+
+  .livro h2 a:hover {
+    color: var(--accent-light);
+  }
+
+  .faixa {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .faixa :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 3px;
+  }
+
+  .faixa__link {
+    margin-top: 1rem;
+    text-align: right;
+    font-size: 0.9375rem;
+  }
+
+  .servicos {
+    list-style: none;
+    padding: 0;
+    margin: 2rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+
+  .servicos a {
+    display: block;
+    height: 100%;
+    padding: 1.75rem 1.5rem;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .servicos a:hover {
+    background: var(--bg-raised);
+  }
+
+  .servicos__num {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 1.75rem;
+    color: var(--accent-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .servicos p {
+    font-size: 0.9375rem;
+  }
+
+  .servicos__more {
+    font-size: 0.8125rem;
+    color: var(--accent-light);
+  }
+
+  @media (max-width: 1020px) {
+    .servicos {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 760px) {
+    .livro,
+    .faixa,
+    .servicos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

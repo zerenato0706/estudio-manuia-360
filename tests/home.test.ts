@@ -1,0 +1,33 @@
+import { expect, test } from 'vitest';
+import { loadPage } from './helpers/dist';
+
+const $ = loadPage('/');
+
+test('hero com frase principal, linha de apoio e botão de contato', () => {
+  expect($('h1').text().trim()).toBe('Fotografia, vídeo e tour 360° para o agronegócio e a indústria');
+  expect($('body').text()).toContain('Foto · Vídeo · Drone · Tour 360° — Ribeirão Preto e região');
+  expect($('.hero a[href="/contato/"]').text()).toMatch(/Fale comigo/);
+  const heroImg = $('.hero img').first();
+  expect(heroImg.attr('loading')).toBe('eager');
+  expect(heroImg.attr('fetchpriority')).toBe('high');
+});
+
+test('destaque do livro com a série citando só o café', () => {
+  expect($('a[href="/projetos/brasil-o-poder-da-cana-de-acucar/"]').length).toBeGreaterThan(0);
+  expect($('main').text()).toContain('39 fotografias de José Renato Slompo');
+  expect($('main').text()).toMatch(/próximo é sobre o café/);
+  expect($('body').text()).not.toMatch(/algodão|soja.*volume|10 livros|dez livros/i);
+});
+
+test('serviços, avaliação do Google e contato', () => {
+  for (const href of ['/servicos/fotografia-agro/', '/servicos/video-e-drone/', '/servicos/tour-virtual-360/', '/servicos/industria/'])
+    expect($(`main a[href="${href}"]`).length).toBeGreaterThan(0);
+  expect($('main').text()).toContain('5,0 no Google');
+  expect($('main a[href="https://share.google/cmlMVjwqc0UyMdMQI"]').length).toBeGreaterThan(0);
+  expect($('main a[href^="https://wa.me/5516982191971"]').length).toBeGreaterThan(0);
+});
+
+test('sem faixa de números e sem seção de depoimentos vazia', () => {
+  expect($('[data-cred-numbers]')).toHaveLength(0);
+  expect($('[data-depoimentos]')).toHaveLength(0);
+});

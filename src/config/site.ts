@@ -20,6 +20,11 @@ export const site = {
     instagram: 'https://www.instagram.com/estudiomanuia360',
     facebook: 'https://www.facebook.com/estudiomanuia360',
   },
+  /**
+   * Depoimentos curtos (trechos de avaliações do Google ou recebidos diretamente).
+   * Lista vazia = a seção não aparece.
+   */
+  depoimentos: [] as { nome: string; texto: string; empresa?: string; fonte: 'google' | 'direto' }[],
   /** Token do Cloudflare Web Analytics. Vazio = nenhum script de analytics. */
   analyticsToken: '',
 } as const;

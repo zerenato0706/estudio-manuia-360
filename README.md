@@ -45,7 +45,7 @@ docs/superpowers/       documento de design e plano de construção
 ## Pendências de conteúdo
 
 - [ ] Revisar todos os textos (serviços, cana, livro, sobre, diário, descrições dos tours)
-- [ ] Fotos de soja, amendoim e outras culturas (`publicado: true` só com 8+ fotos)
+- [x] Fotos de soja, amendoim, laranja, sorgo, girassol, pecuária e hidrovia (novas culturas: copiar `src/content/culturas/modelo-nova-cultura.md`)
 - [ ] Foto do José Renato em campo (Sobre e Serviços) e fotos de bastidor
 - [ ] Fotos da indústria (Hidrodomi) e da logística
 - [x] Capas dos tours 360 (miniaturas do site antigo)

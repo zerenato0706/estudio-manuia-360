@@ -23,6 +23,8 @@ const culturas = defineCollection({
     z
       .object({
         title: z.string(),
+        /** Título para o Google, quando "Fotografia de <cultura> em Ribeirão Preto" não servir. */
+        seoTitle: z.string().optional(),
         description: z.string().min(50),
         ordem: z.number(),
         publicado: z.boolean(),

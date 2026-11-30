@@ -16,7 +16,9 @@ test('destaque do livro com a série citando só o café', () => {
   expect($('a[href="/projetos/brasil-o-poder-da-cana-de-acucar/"]').length).toBeGreaterThan(0);
   expect($('main').text()).toContain('39 fotografias de José Renato Slompo');
   expect($('main').text()).toMatch(/próximo é sobre o café/);
-  expect($('body').text()).not.toMatch(/algodão|soja.*volume|10 livros|dez livros/i);
+  // Só o café pode ser citado como próximo volume da série.
+  const livro = $('.livro').text();
+  expect(livro).not.toMatch(/algodão|soja|milho|laranja|10 livros|dez livros/i);
 });
 
 test('serviços, avaliação do Google e contato', () => {

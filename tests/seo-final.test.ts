@@ -9,7 +9,7 @@ test('sitemap inclui o café (exceção deliberada) e as páginas principais', (
 });
 
 test('sitemap exclui páginas não publicadas, rascunhos, 404 e agradecimento', () => {
-  expect(sitemap).not.toContain('/portfolio/soja/');
+  expect(sitemap).not.toContain('/portfolio/modelo-nova-cultura/');
   expect(sitemap).not.toContain('exemplo-rascunho');
   expect(sitemap).not.toContain('404');
   expect(sitemap).not.toContain('/contato/obrigado/');

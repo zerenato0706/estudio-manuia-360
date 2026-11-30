@@ -18,9 +18,9 @@ const { data } = cultura;
 const { Content } = await render(cultura);
 ---
 
-<BaseLayout title={`Fotografia de ${data.title.toLowerCase()} em Ribeirão Preto`} description={data.description} image={data.capa}>
+<BaseLayout title={data.seoTitle ?? `Fotografia de ${data.title.toLowerCase()} em Ribeirão Preto`} description={data.description} image={data.capa}>
   <header class="container page-header">
-    <span class="kicker"><a href="/portfolio/">Portfólio</a> · Agro</span>
+    <span class="kicker"><a href="/portfolio/">Portfólio</a></span>
     <h1>{data.title}</h1>
     <p>{data.description}</p>
   </header>

@@ -1,0 +1,15 @@
+---
+// Página temporária para testar a galeria. Removida quando o portfólio existir (Task 7).
+import { getEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Gallery from '../components/Gallery.astro';
+
+const cana = (await getEntry('culturas', 'cana-de-acucar'))!;
+---
+
+<BaseLayout title="Teste da galeria" description="Página temporária usada só para testar o componente de galeria do site novo." noindex>
+  <section class="container section">
+    <h1>Teste da galeria</h1>
+    <Gallery photos={cana.data.fotos} />
+  </section>
+</BaseLayout>

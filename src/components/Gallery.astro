@@ -1,0 +1,240 @@
+---
+import { Picture, getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+export interface GalleryPhoto {
+  src: ImageMetadata;
+  alt: string;
+  legenda?: string;
+}
+
+interface Props {
+  photos: GalleryPhoto[];
+  /** Na home a primeira foto não é a principal da página: deixe eager só quando a galeria for o destaque. */
+  eagerFirst?: boolean;
+}
+
+const { photos, eagerFirst = true } = Astro.props;
+
+const items = await Promise.all(
+  photos.map(async (p) => {
+    const large = await getImage({ src: p.src, width: Math.min(p.src.width, 2000), format: 'webp' });
+    return { ...p, large: large.src };
+  }),
+);
+---
+
+<div class="gallery" data-gallery>
+  {
+    items.map((item, i) => (
+      <figure class="gallery__item">
+        <button
+          type="button"
+          class="gallery__button"
+          data-gallery-item
+          data-index={i}
+          data-full={item.large}
+          data-alt={item.alt}
+          data-caption={item.legenda ?? ''}
+          aria-label={`Ampliar foto: ${item.alt}`}
+        >
+          <Picture
+            src={item.src}
+            alt={item.alt}
+            formats={['avif', 'webp']}
+            widths={[480, 960, 1600].filter((w) => w <= item.src.width)}
+            sizes="(max-width: 760px) 100vw, 50vw"
+            loading={i === 0 && eagerFirst ? 'eager' : 'lazy'}
+            class="gallery__img"
+          />
+        </button>
+        {item.legenda && <figcaption>{item.legenda}</figcaption>}
+      </figure>
+    ))
+  }
+</div>
+
+<dialog class="lightbox" data-lightbox aria-label="Foto ampliada">
+  <div class="lightbox__inner">
+    <img class="lightbox__img" alt="" />
+    <p class="lightbox__caption"></p>
+  </div>
+  <button type="button" class="lightbox__btn lightbox__close" data-close aria-label="Fechar">×</button>
+  <button type="button" class="lightbox__btn lightbox__prev" data-prev aria-label="Foto anterior">‹</button>
+  <button type="button" class="lightbox__btn lightbox__next" data-next aria-label="Próxima foto">›</button>
+</dialog>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>('[data-gallery]');
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
+  if (gallery && dialog) {
+    const buttons = [...gallery.querySelectorAll<HTMLButtonElement>('[data-gallery-item]')];
+    const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
+    const caption = dialog.querySelector<HTMLElement>('.lightbox__caption')!;
+    let current = 0;
+
+    const show = (i: number) => {
+      current = (i + buttons.length) % buttons.length;
+      const b = buttons[current];
+      img.src = b.dataset.full!;
+      img.alt = b.dataset.alt!;
+      caption.textContent = b.dataset.caption || '';
+    };
+
+    buttons.forEach((b, i) =>
+      b.addEventListener('click', () => {
+        show(i);
+        dialog.showModal();
+      }),
+    );
+    dialog.querySelector('[data-close]')!.addEventListener('click', () => dialog.close());
+    dialog.querySelector('[data-prev]')!.addEventListener('click', () => show(current - 1));
+    dialog.querySelector('[data-next]')!.addEventListener('click', () => show(current + 1));
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(current - 1);
+      if (e.key === 'ArrowRight') show(current + 1);
+    });
+    // Clique fora da foto fecha.
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    // Ao fechar, o foco volta para a miniatura que estava aberta.
+    dialog.addEventListener('close', () => buttons[current]?.focus());
+  }
+</script>
+
+<style>
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .gallery__item {
+    margin: 0;
+  }
+
+  .gallery__button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: var(--bg-raised);
+    cursor: zoom-in;
+    overflow: hidden;
+    border-radius: var(--radius);
+  }
+
+  .gallery__button :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.6s ease, opacity 0.3s;
+  }
+
+  .gallery__button:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  figcaption {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    padding-top: 0.4rem;
+  }
+
+  @media (max-width: 760px) {
+    .gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .lightbox {
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgba(10, 9, 7, 0.96);
+    color: var(--text);
+  }
+
+  .lightbox::backdrop {
+    background: rgba(10, 9, 7, 0.9);
+  }
+
+  .lightbox__inner {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 4.5rem 2rem;
+  }
+
+  .lightbox__img {
+    max-width: 100%;
+    max-height: calc(100vh - 8rem);
+    object-fit: contain;
+  }
+
+  .lightbox__caption {
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.875rem;
+    text-align: center;
+  }
+
+  .lightbox__btn {
+    position: absolute;
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--text);
+    font-size: 1.75rem;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 2px;
+  }
+
+  .lightbox__btn:hover {
+    border-color: var(--accent-light);
+  }
+
+  .lightbox__close {
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .lightbox__prev {
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .lightbox__next {
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  @media (max-width: 760px) {
+    .lightbox__inner {
+      padding: 4rem 0.5rem 5rem;
+    }
+    .lightbox__prev,
+    .lightbox__next {
+      top: auto;
+      bottom: 1rem;
+      transform: none;
+    }
+    .lightbox__prev {
+      left: calc(50% - 56px);
+    }
+    .lightbox__next {
+      right: calc(50% - 56px);
+    }
+  }
+</style>

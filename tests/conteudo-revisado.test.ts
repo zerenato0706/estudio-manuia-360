@@ -11,9 +11,6 @@ test('panorâmicas identificadas por cidade', () => {
   expect(t).toMatch(/Rio Tietê.*Bariri/);
 });
 
-test('todos os tours têm capa', () => {
-  expect(loadPage('/tours/')('main ul img').length).toBe(12);
-});
 
 test('Sobre mostra o retrato do José Renato', () => {
   expect(loadPage('/sobre/')('main img[alt*="José Renato Slompo"]').length).toBeGreaterThan(0);

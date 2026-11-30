@@ -3,7 +3,7 @@ import { loadPage } from './helpers/dist';
 
 test('sobre traz os números de credibilidade e a trajetória', () => {
   const s = loadPage('/sobre/');
-  expect(s('[data-cred-numbers]').text()).toMatch(/2012[\s\S]*39[\s\S]*12\+[\s\S]*ANAC/);
+  expect(s('[data-cred-numbers]').text()).toMatch(/2012[\s\S]*39[\s\S]*20\+[\s\S]*ANAC/);
   const t = s('main').text();
   expect(t).toMatch(/Getty/);
   expect(t).toMatch(/Shutterstock/);

@@ -34,3 +34,9 @@ test('índice de serviços leva às quatro páginas', () => {
   const $ = loadPage('/servicos/');
   for (const s of SERVICOS) expect($(`main a[href="/servicos/${s}/"]`).length).toBeGreaterThan(0);
 });
+
+test('tour 360 cita o número atual de tours e a rede Villa Sucreê', () => {
+  const t = loadPage('/servicos/tour-virtual-360/')('main').text();
+  expect(t).toMatch(/mais de 20 tours/);
+  expect(t).toMatch(/10 lojas da rede Villa Sucreê/);
+});

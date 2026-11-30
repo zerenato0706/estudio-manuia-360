@@ -6,6 +6,16 @@ import ContactCta from '../../components/ContactCta.astro';
 import { setorLabel } from '../../lib/tours';
 
 const tours = (await getCollection('tours')).sort((a, b) => a.data.ordem - b.data.ordem);
+
+// Grupos da galeria, na ordem em que aparecem. Agro e indústria primeiro.
+const grupos = [
+  { titulo: 'Agro e indústria', setores: ['agro', 'industria'] },
+  { titulo: 'Instituições', setores: ['instituicao'] },
+  { titulo: 'Turismo e eventos', setores: ['turismo'] },
+  { titulo: 'Comércio e serviços', setores: ['comercio'] },
+]
+  .map((g) => ({ ...g, tours: tours.filter((t) => g.setores.includes(t.data.setor)) }))
+  .filter((g) => g.tours.length > 0);
 ---
 
 <BaseLayout
@@ -21,37 +31,73 @@ const tours = (await getCollection('tours')).sort((a, b) => a.data.ordem - b.dat
     </p>
   </header>
 
-  <ul class="container tours">
-    {
-      tours.map((t) => (
-        <li>
-          <a href={`/tours/${t.id}/`}>
-            {t.data.capa ? (
-              <Picture
-                src={t.data.capa}
-                alt=""
-                formats={['avif', 'webp']}
-                widths={[480, 800]}
-                sizes="(max-width: 760px) 100vw, 33vw"
-              />
-            ) : (
-              <span class="tours__placeholder" aria-hidden="true">360°</span>
-            )}
-            <span class="tours__setor">{setorLabel[t.data.setor]}</span>
-            <span class="tours__nome">{t.data.title}</span>
-          </a>
-        </li>
-      ))
-    }
-  </ul>
+  {
+    grupos.map((g) => (
+      <section class="container grupo" data-setor>
+        <div class="grupo__titulo">
+          <h2>{g.titulo}</h2>
+          <span class="grupo__qtd">
+            {g.tours.length} {g.tours.length === 1 ? 'tour' : 'tours'}
+          </span>
+        </div>
+        <ul class="tours">
+          {g.tours.map((t) => (
+            <li>
+              <a href={`/tours/${t.id}/`}>
+                {t.data.capa ? (
+                  <Picture
+                    src={t.data.capa}
+                    alt=""
+                    formats={['avif', 'webp']}
+                    widths={[480, 800]}
+                    sizes="(max-width: 760px) 100vw, 33vw"
+                  />
+                ) : (
+                  <span class="tours__placeholder" aria-hidden="true">
+                    360°
+                  </span>
+                )}
+                <span class="tours__setor">{setorLabel[t.data.setor]}</span>
+                <span class="tours__nome">{t.data.title}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 
   <ContactCta title="Quer um tour 360° do seu espaço?" />
 </BaseLayout>
 
 <style>
+  .grupo {
+    margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .grupo__titulo {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .grupo h2 {
+    font-size: 1.9rem;
+    margin: 0;
+  }
+
+  .grupo__qtd {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+
   .tours {
     list-style: none;
-    margin: 0 auto;
+    padding: 0;
+    margin: 0;
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 16px;

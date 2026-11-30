@@ -39,3 +39,8 @@ test('cada tour tem contexto e contato', () => {
   expect($('main p').text().length).toBeGreaterThan(40);
   expect($('main a[href^="https://wa.me/"]').length).toBeGreaterThan(0);
 });
+
+test('descrições confirmadas pelo dono: Arlete Terra e 3R Odontologia', () => {
+  expect(loadPage('/tours/arlete-terra/')('main').text()).toMatch(/loja de roupas/);
+  expect(loadPage('/tours/3r-odontologia/')('main').text()).toMatch(/consultório odontológico/);
+});

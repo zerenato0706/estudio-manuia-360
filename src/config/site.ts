@@ -20,6 +20,8 @@ export const site = {
     instagram: 'https://www.instagram.com/estudiomanuia360',
     facebook: 'https://www.facebook.com/estudiomanuia360',
   },
+  /** Onde ficam os tours 360 (pastas exportadas do 3DVista). Trocar na migração (Parte 2). */
+  toursBaseUrl: 'https://estudiomanuia360.com.br',
   /**
    * Depoimentos curtos (trechos de avaliações do Google ou recebidos diretamente).
    * Lista vazia = a seção não aparece.

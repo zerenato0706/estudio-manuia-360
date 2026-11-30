@@ -1,0 +1,108 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { setorLabel } from '../../lib/tours';
+
+const tours = (await getCollection('tours')).sort((a, b) => a.data.ordem - b.data.ordem);
+---
+
+<BaseLayout
+  title="Tours virtuais 360°"
+  description="Galeria de tours virtuais 360° produzidos pelo Estúdio Manuia 360 para revendas, indústrias, instituições, pousadas e comércio em Ribeirão Preto e região."
+>
+  <header class="container page-header">
+    <span class="kicker">Tours 360°</span>
+    <h1>Tours virtuais 360°</h1>
+    <p>
+      Visite os espaços como se estivesse lá. Para fazer o seu, veja o serviço de
+      <a href="/servicos/tour-virtual-360/">tour virtual 360° e Google Street View</a>.
+    </p>
+  </header>
+
+  <ul class="container tours">
+    {
+      tours.map((t) => (
+        <li>
+          <a href={`/tours/${t.id}/`}>
+            {t.data.capa ? (
+              <Picture
+                src={t.data.capa}
+                alt=""
+                formats={['avif', 'webp']}
+                widths={[480, 800]}
+                sizes="(max-width: 760px) 100vw, 33vw"
+              />
+            ) : (
+              <span class="tours__placeholder" aria-hidden="true">360°</span>
+            )}
+            <span class="tours__setor">{setorLabel[t.data.setor]}</span>
+            <span class="tours__nome">{t.data.title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <ContactCta title="Quer um tour 360° do seu espaço?" />
+</BaseLayout>
+
+<style>
+  .tours {
+    list-style: none;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+  }
+
+  .tours a {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    overflow: hidden;
+    color: var(--text);
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .tours a:hover {
+    border-color: var(--accent-light);
+  }
+
+  .tours :global(img),
+  .tours__placeholder {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+  }
+
+  .tours__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-raised);
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    color: var(--accent-light);
+  }
+
+  .tours__setor {
+    padding: 1rem 1.25rem 0;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+  }
+
+  .tours__nome {
+    padding: 0.35rem 1.25rem 1.25rem;
+    font-family: var(--font-title);
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+</style>

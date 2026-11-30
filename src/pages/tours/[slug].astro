@@ -1,0 +1,47 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TourEmbed from '../../components/TourEmbed.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { setorLabel } from '../../lib/tours';
+
+export async function getStaticPaths() {
+  const tours = await getCollection('tours');
+  return tours.map((t) => ({ params: { slug: t.id }, props: { tour: t } }));
+}
+
+interface Props {
+  tour: CollectionEntry<'tours'>;
+}
+
+const { tour } = Astro.props;
+const { data } = tour;
+---
+
+<BaseLayout
+  title={`Tour virtual 360° — ${data.title}`}
+  description={`${data.descricao} Produzido pelo Estúdio Manuia 360, em Ribeirão Preto e região.`}
+  image={data.capa}
+>
+  <header class="container page-header">
+    <span class="kicker"><a href="/tours/">Tours 360°</a> · {setorLabel[data.setor]}</span>
+    <h1>{data.title}</h1>
+    <p>{data.descricao}</p>
+  </header>
+
+  <section class="container">
+    <TourEmbed title={data.title} tourPath={data.tourPath} />
+  </section>
+
+  <ContactCta
+    title="Quer um tour 360° do seu espaço?"
+    text="Fazendas, usinas, revendas, indústrias e pousadas. Também publico fotos 360° no Google Street View."
+  />
+</BaseLayout>
+
+<style>
+  .kicker a {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

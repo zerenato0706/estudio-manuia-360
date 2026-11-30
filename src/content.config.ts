@@ -70,7 +70,8 @@ const tours = defineCollection({
       setor: z.enum(['agro', 'industria', 'comercio', 'turismo', 'instituicao']),
       descricao: z.string(),
       tourPath: z.string().regex(/^[a-z0-9_]+$/),
-      capa: image(),
+      /** Capa opcional: sem ela, o cartão mostra só o nome. */
+      capa: image().optional(),
       ordem: z.number(),
     }),
 });

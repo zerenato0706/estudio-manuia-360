@@ -1,0 +1,108 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CredNumbers from '../components/CredNumbers.astro';
+import GoogleRating from '../components/GoogleRating.astro';
+import ContactCta from '../components/ContactCta.astro';
+import { site } from '../config/site';
+// Provisória: trocar pela foto do José Renato em campo (com o drone) quando ela chegar.
+import foto from '../assets/fotos/culturas/cana-de-acucar/panorama-cana-por-do-sol-e-rio.jpg';
+---
+
+<BaseLayout
+  title="Sobre José Renato Slompo e o Estúdio Manuia 360"
+  description="José Renato Slompo, fotógrafo profissional desde 2012, colaborador da Getty Images, Shutterstock e Adobe Stock, com drone homologado na ANAC."
+  image={foto}
+>
+  <header class="container page-header">
+    <span class="kicker">Sobre</span>
+    <h1>{site.owner}</h1>
+    <p>Fotógrafo profissional desde 2012, em Ribeirão Preto. Fotografia, vídeo e tour 360° para o agro e a indústria.</p>
+  </header>
+
+  <div class="container">
+    <Picture
+      src={foto}
+      alt="Panorama de canavial cortado por um carreador até a represa, sob céu de fim de tarde"
+      formats={['avif', 'webp']}
+      widths={[640, 1024, 1600]}
+      sizes="(max-width: 1280px) 100vw, 1200px"
+      loading="eager"
+      class="sobre__img"
+    />
+  </div>
+
+  <section class="container section">
+    <CredNumbers />
+  </section>
+
+  <div class="container sobre">
+    <div class="prose">
+      <h2>Trajetória</h2>
+      <p>
+        Fotografo profissionalmente desde 2012. Sou colaborador dos principais bancos de imagens do mundo —
+        Getty Images/iStock, Shutterstock, Adobe Stock, Freepik, entre outros —, o que significa trabalhar
+        todos os dias com o padrão técnico exigido por agências internacionais.
+      </p>
+      <p>
+        Foi justamente por uma dessas imagens que a autora Larizí Srobíra me encontrou e me convidou para o
+        livro bilíngue <a href="/projetos/brasil-o-poder-da-cana-de-acucar/"><em>Brasil – O Poder da
+        Cana-de-Açúcar</em></a>, que tem 39 fotografias minhas. É o primeiro volume de uma série sobre as
+        culturas do agro brasileiro; o próximo é sobre o café.
+      </p>
+      <p>
+        Desde 2022 produzo também tours virtuais 360° e fotos para o Google Street View, para revendas,
+        indústrias, instituições, pousadas e comércio. Voo com drone homologado na ANAC e cadastrado no
+        DECEA.
+      </p>
+
+      <h2>Por que “Manuia”</h2>
+      <p>
+        Manuia é uma palavra do samoano, uma das línguas da Polinésia, que reúne os sentidos de saúde,
+        felicidade, bênçãos, sucesso e prosperidade. É o que busco com as imagens: contribuir para o sucesso
+        e a prosperidade de quem me contrata. O “360” é a visão completa do negócio — foto, vídeo, drone e
+        tour virtual.
+      </p>
+    </div>
+
+    <aside class="sobre__aside">
+      <GoogleRating />
+      <p class="muted">
+        Atendimento em Ribeirão Preto e região. Deslocamento para outras cidades é orçado à parte.
+      </p>
+    </aside>
+  </div>
+
+  <ContactCta />
+</BaseLayout>
+
+<style>
+  .container :global(.sobre__img) {
+    width: 100%;
+    max-height: 520px;
+    object-fit: cover;
+    border-radius: var(--radius);
+  }
+
+  .sobre {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: start;
+  }
+
+  .sobre .prose h2:first-child {
+    margin-top: 0;
+  }
+
+  .sobre__aside {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  @media (max-width: 900px) {
+    .sobre {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

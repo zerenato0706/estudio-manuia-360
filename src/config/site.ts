@@ -27,6 +27,8 @@ export const site = {
    * Lista vazia = a seção não aparece.
    */
   depoimentos: [] as { nome: string; texto: string; empresa?: string; fonte: 'google' | 'direto' }[],
+  /** Chave pública do Web3Forms (criada pelo dono do site). Vazia = sem formulário, só WhatsApp e e-mail. */
+  formAccessKey: '',
   /** Token do Cloudflare Web Analytics. Vazio = nenhum script de analytics. */
   analyticsToken: '',
 } as const;

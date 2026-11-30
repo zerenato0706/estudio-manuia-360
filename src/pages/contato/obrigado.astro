@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { site } from '../../config/site';
+---
+
+<BaseLayout
+  title="Mensagem enviada"
+  description="Sua mensagem foi enviada ao Estúdio Manuia 360. A resposta chega em até 24 horas, pelo e-mail ou WhatsApp informado."
+  noindex
+>
+  <section class="container section">
+    <span class="kicker">Contato</span>
+    <h1>Mensagem enviada. Obrigado!</h1>
+    <p class="muted">{site.responsePromise}. Se for urgente, chame no WhatsApp {site.phoneDisplay}.</p>
+    <p><a class="btn btn--ghost" href="/portfolio/">Ver o portfólio enquanto isso</a></p>
+  </section>
+</BaseLayout>

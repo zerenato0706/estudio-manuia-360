@@ -12,6 +12,7 @@ import Footer from '../components/Footer.astro';
 import { site } from '../config/site';
 import { businessJsonLd } from '../lib/schema';
 import { buildNav } from '../lib/nav';
+import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
@@ -22,7 +23,8 @@ interface Props {
 }
 
 const { title, description, image, noindex, jsonLd = [] } = Astro.props;
-const nav = buildNav([]);
+const culturas = (await getCollection('culturas')).sort((a, b) => a.data.ordem - b.data.ordem);
+const nav = buildNav(culturas.map((c) => ({ slug: c.id, title: c.data.title, publicado: c.data.publicado })));
 ---
 
 <!doctype html>

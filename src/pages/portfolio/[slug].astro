@@ -1,0 +1,46 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+import ContactCta from '../../components/ContactCta.astro';
+
+export async function getStaticPaths() {
+  const culturas = await getCollection('culturas', (c) => c.data.publicado);
+  return culturas.map((c) => ({ params: { slug: c.id }, props: { cultura: c } }));
+}
+
+interface Props {
+  cultura: CollectionEntry<'culturas'>;
+}
+
+const { cultura } = Astro.props;
+const { data } = cultura;
+const { Content } = await render(cultura);
+---
+
+<BaseLayout title={`Fotografia de ${data.title.toLowerCase()} em Ribeirão Preto`} description={data.description} image={data.capa}>
+  <header class="container page-header">
+    <span class="kicker"><a href="/portfolio/">Portfólio</a> · Agro</span>
+    <h1>{data.title}</h1>
+    <p>{data.description}</p>
+  </header>
+
+  <section class="container" aria-label={`Fotografias de ${data.title}`}>
+    <Gallery photos={data.fotos} />
+  </section>
+
+  <div class="container section">
+    <div class="prose">
+      <Content />
+    </div>
+  </div>
+
+  <ContactCta title={`Precisa de imagens de ${data.title.toLowerCase()}?`} />
+</BaseLayout>
+
+<style>
+  .kicker a {
+    color: inherit;
+    text-decoration: none;
+  }
+</style>

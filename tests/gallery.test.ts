@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 import { loadPage } from './helpers/dist';
 
-// Página que usa a galeria com as fotos da cana.
-const GALERIA = '/teste-galeria/';
+// A página da cana usa a galeria com as fotos.
+const GALERIA = '/portfolio/cana-de-acucar/';
 
 test('imagens da galeria têm alt, dimensões e carregamento certo', () => {
   const $ = loadPage(GALERIA);

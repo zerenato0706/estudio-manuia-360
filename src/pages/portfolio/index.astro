@@ -1,0 +1,110 @@
+---
+import { getCollection } from 'astro:content';
+import { Picture } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCta from '../../components/ContactCta.astro';
+
+const culturas = (await getCollection('culturas', (c) => c.data.publicado)).sort(
+  (a, b) => a.data.ordem - b.data.ordem,
+);
+---
+
+<BaseLayout
+  title="Portfólio de fotografia do agro"
+  description="Portfólio de fotografia do agronegócio por cultura: imagens aéreas com drone e em solo, feitas em Ribeirão Preto e região."
+>
+  <header class="container page-header">
+    <span class="kicker">Portfólio</span>
+    <h1>Portfólio por cultura</h1>
+    <p>
+      Imagens aéreas e em solo, organizadas por cultura. Novas culturas entram aqui à medida que os
+      ensaios são concluídos.
+    </p>
+  </header>
+
+  <ul class="container culturas">
+    {
+      culturas.map((c) => (
+        <li>
+          <a href={`/portfolio/${c.id}/`}>
+            <Picture
+              src={c.data.capa}
+              alt=""
+              formats={['avif', 'webp']}
+              widths={[640, 1200]}
+              sizes="(max-width: 760px) 100vw, 50vw"
+            />
+            <span class="culturas__nome">{c.data.title}</span>
+            <span class="culturas__qtd">{c.data.fotos.length} fotografias</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="container muted mais">
+    Procura imagens de tours 360°? Veja a <a href="/tours/">galeria de tours virtuais</a>.
+  </p>
+
+  <ContactCta />
+</BaseLayout>
+
+<style>
+  .culturas {
+    list-style: none;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
+    gap: 16px;
+  }
+
+  .culturas a {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: var(--radius);
+    color: #fff;
+    text-decoration: none;
+  }
+
+  .culturas :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .culturas a:hover :global(img) {
+    transform: scale(1.03);
+  }
+
+  .culturas a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(12, 10, 8, 0.75), rgba(12, 10, 8, 0) 55%);
+  }
+
+  .culturas__nome,
+  .culturas__qtd {
+    position: absolute;
+    z-index: 1;
+    left: 1.5rem;
+  }
+
+  .culturas__nome {
+    bottom: 2.6rem;
+    font-family: var(--font-title);
+    font-size: 2rem;
+  }
+
+  .culturas__qtd {
+    bottom: 1.4rem;
+    font-size: 0.8125rem;
+    color: #ddd4c7;
+  }
+
+  .mais {
+    margin-top: 2rem;
+  }
+</style>

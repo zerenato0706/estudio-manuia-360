@@ -10,7 +10,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "astro build && vitest run"
+    "test": "npm run check:images && astro build && vitest run",
+    "check:images": "node scripts/check-images.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

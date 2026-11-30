@@ -15,7 +15,8 @@ const { title, description, image = defaultOg, noindex = false } = Astro.props;
 
 const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+// Qualidade 60: mantém a imagem bem abaixo do limite de ~300 KB das prévias do WhatsApp.
+const og = await getImage({ src: image, width: 1200, height: 630, fit: 'cover', format: 'jpg', quality: 60 });
 const ogUrl = new URL(og.src, site.url).href;
 ---
 

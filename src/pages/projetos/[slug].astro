@@ -5,6 +5,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import Gallery from '../../components/Gallery.astro';
 import ContactCta from '../../components/ContactCta.astro';
 import { bookJsonLd } from '../../lib/schema';
+import { validarCorpoProjeto } from '../../lib/regras';
 import { site } from '../../config/site';
 
 export async function getStaticPaths() {
@@ -18,6 +19,8 @@ interface Props {
 
 const { projeto } = Astro.props;
 const { data } = projeto;
+const errosCorpo = validarCorpoProjeto(data.status, projeto.body ?? '');
+if (errosCorpo.length) throw new Error(`projetos/${projeto.id}: ${errosCorpo.join('; ')}`);
 const { Content } = await render(projeto);
 const emProducao = data.status === 'em-producao';
 const url = new URL(Astro.url.pathname, site.url).href;

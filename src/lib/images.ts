@@ -24,3 +24,14 @@ export function checkImage(file: ImageFileInfo): string[] {
   }
   return problems;
 }
+
+/**
+ * Recusa qualquer foto guardada na pasta de um projeto em produção (ex.: café antes do lançamento),
+ * para que ela não chegue nem ao repositório público.
+ */
+export function embargoProblems(files: string[], slugsEmProducao: string[]): string[] {
+  return files
+    .map((f) => f.replaceAll('\\', '/'))
+    .filter((f) => slugsEmProducao.some((slug) => f.includes(`/fotos/projetos/${slug}/`)))
+    .map((f) => `${f}: projeto em produção — as fotos só podem entrar depois do lançamento do livro.`);
+}

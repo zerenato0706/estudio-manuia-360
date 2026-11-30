@@ -36,6 +36,12 @@ tests/                  testes sobre o HTML gerado
 docs/superpowers/       documento de design e plano de construção
 ```
 
+## ⚠️ Antes de mexer no domínio
+
+**Não aponte o domínio estudiomanuia360.com.br para o site novo antes da Parte 2 (migração).** Hoje os 12 tours 360 estão na hospedagem antiga (Hostinger), em endereços como `/hidrodomi/index.htm`, e o site novo os exibe a partir de lá (`toursBaseUrl` em `src/config/site.ts`). Se o domínio mudar antes de os tours serem migrados e redirecionados, todos os tours e os links antigos que os clientes divulgaram param de funcionar. O mesmo vale para o e-mail contato@, que ainda está na Hostinger.
+
+- [ ] Conferir a data de renovação da Hostinger (janeiro ou fevereiro de 2027): a migração precisa terminar antes.
+
 ## Pendências de conteúdo
 
 - [ ] Revisar todos os textos (serviços, cana, livro, sobre, diário, descrições dos tours)

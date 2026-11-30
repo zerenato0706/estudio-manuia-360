@@ -7,10 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "npm run check:images && astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test": "npm run check:images && astro build && vitest run",
+    "test": "npm run build && vitest run",
     "check:images": "node scripts/check-images.mjs"
   },
   "dependencies": {

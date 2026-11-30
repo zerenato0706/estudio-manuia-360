@@ -12,7 +12,7 @@ test('índice lista os 12 tours, agro e indústria primeiro', () => {
 test('página do tour embute o tour antigo com acesso em tela cheia', () => {
   const h = loadPage('/tours/hidrodomi/');
   const iframe = h('main iframe');
-  expect(iframe.attr('src')).toBe('https://estudiomanuia360.com.br/hidrodomi/index.htm');
+  expect(iframe.attr('data-src')).toBe('https://estudiomanuia360.com.br/hidrodomi/index.htm');
   expect(iframe.attr('title')).toMatch(/Hidrodomi/);
   expect(iframe.attr('loading')).toBe('lazy');
   expect(iframe.attr('allow')).toContain('fullscreen');

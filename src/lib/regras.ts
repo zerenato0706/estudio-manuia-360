@@ -22,3 +22,11 @@ export function validarCultura(data: { publicado: boolean; fotos: unknown[] }): 
   }
   return [];
 }
+
+/** O texto (Markdown) de um projeto em produção também não pode trazer imagens. */
+export function validarCorpoProjeto(status: string, body: string): string[] {
+  if (status === 'em-producao' && /!\[|<img|<picture/i.test(body)) {
+    return ['Projeto em produção não pode ter imagens no texto'];
+  }
+  return [];
+}

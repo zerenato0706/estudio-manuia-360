@@ -10,10 +10,11 @@ const { title, tourPath } = Astro.props;
 const src = `${site.toursBaseUrl}/${tourPath}/index.htm`;
 ---
 
-<div class="tour">
+<div class="tour" data-tour>
   <div class="tour__frame">
+    <!-- Sem src no HTML: o script só carrega o tour em telas largas, para não gastar dados no celular. -->
     <iframe
-      src={src}
+      data-src={src}
       title={`Tour virtual 360° — ${title}`}
       loading="lazy"
       allow="fullscreen; xr-spatial-tracking; gyroscope; accelerometer"
@@ -22,9 +23,21 @@ const src = `${site.toursBaseUrl}/${tourPath}/index.htm`;
   </div>
   <p class="tour__actions">
     <a class="btn" href={src} target="_blank" rel="noopener">Abrir em tela cheia ↗</a>
-    <span class="muted">Arraste para olhar em volta. No celular, a tela cheia funciona melhor.</span>
+    <span class="muted tour__hint">Arraste para olhar em volta.</span>
   </p>
 </div>
+
+<script>
+  const wide = window.matchMedia('(min-width: 601px)');
+  const load = () => {
+    if (!wide.matches) return;
+    document.querySelectorAll<HTMLIFrameElement>('[data-tour] iframe[data-src]').forEach((f) => {
+      if (!f.src) f.src = f.dataset.src!;
+    });
+  };
+  load();
+  wide.addEventListener('change', load);
+</script>
 
 <style>
   .tour__frame {
@@ -58,8 +71,15 @@ const src = `${site.toursBaseUrl}/${tourPath}/index.htm`;
 
   /* No celular o iframe fica pequeno demais: mostra só o botão de tela cheia. */
   @media (max-width: 600px) {
-    .tour__frame {
+    .tour__frame,
+    .tour__hint {
       display: none;
     }
+  }
+
+  /* Sem JavaScript o tour não carrega dentro da página: só o botão. */
+  :global(html:not(.js)) .tour__frame,
+  :global(html:not(.js)) .tour__hint {
+    display: none;
   }
 </style>

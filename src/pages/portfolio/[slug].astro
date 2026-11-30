@@ -3,6 +3,8 @@ import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Gallery from '../../components/Gallery.astro';
 import ContactCta from '../../components/ContactCta.astro';
+import VideoGaleria from '../../components/VideoGaleria.astro';
+import { videosDoTema } from '../../config/videos';
 
 export async function getStaticPaths() {
   const culturas = await getCollection('culturas', (c) => c.data.publicado);
@@ -27,6 +29,7 @@ const { Content } = await render(cultura);
 
   <section class="container" aria-label={`Fotografias de ${data.title}`}>
     <Gallery photos={data.fotos} />
+    <VideoGaleria videos={videosDoTema(cultura.id)} titulo="Vídeo" />
   </section>
 
   <div class="container section">

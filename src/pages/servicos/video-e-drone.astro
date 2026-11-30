@@ -1,6 +1,8 @@
 ---
 import ServicoLayout from '../../layouts/ServicoLayout.astro';
 import img from '../../assets/fotos/culturas/soja/soja-arvore-drone-estrada.jpg';
+import VideoGaleria from '../../components/VideoGaleria.astro';
+import { videos } from '../../config/videos';
 ---
 
 <ServicoLayout
@@ -14,7 +16,7 @@ import img from '../../assets/fotos/culturas/soja/soja-arvore-drone-estrada.jpg'
     'Captação de vídeo aéreo e em solo em alta resolução',
     'Drone homologado na ANAC e cadastrado no DECEA, com voo planejado e autorizado',
     'Entrega dos arquivos brutos organizados por cena',
-    'Edição com editor parceiro, quando o projeto precisar',
+    'Edição do vídeo, quando o projeto precisar',
     'Fotos aéreas na mesma saída, se combinado',
   ]}
   ctaTitle="Precisa de imagens aéreas da sua operação?"
@@ -26,8 +28,8 @@ import img from '../../assets/fotos/culturas/soja/soja-arvore-drone-estrada.jpg'
     pátio de uma empresa de logística — o vídeo mostra o que a foto sozinha não mostra.
   </p>
   <p>
-    Quando o projeto precisa de edição, montagem com trilha e textos, o trabalho é feito com um editor
-    parceiro. Assim você recebe tanto o material bruto quanto o vídeo pronto, se quiser.
+    A edição também é feita por mim, quando o projeto precisa de montagem com trilha e textos. Assim você
+    recebe tanto o material bruto quanto o vídeo pronto, se quiser.
   </p>
   <h2>Drone regularizado</h2>
   <p>
@@ -41,4 +43,11 @@ import img from '../../assets/fotos/culturas/soja/soja-arvore-drone-estrada.jpg'
     de equipes e registro do andamento de obras e safras. Uma mesma saída pode render vídeo e fotos, o que
     reduz custo e deslocamento — basta combinar antes o que será usado em cada formato.
   </p>
+
+  <VideoGaleria
+    slot="depois"
+    videos={videos}
+    titulo="Trechos de captação"
+    texto="Trechos brutos, sem edição, captados com drone em 4K. Clique para assistir."
+  />
 </ServicoLayout>

@@ -1,6 +1,8 @@
 ---
 import ServicoLayout from '../../layouts/ServicoLayout.astro';
 import img from '../../assets/fotos/culturas/hidrovia-tiete/hidrovia-barcaca-luz-dourada.jpg';
+import VideoGaleria from '../../components/VideoGaleria.astro';
+import { videosDoTema } from '../../config/videos';
 ---
 
 <ServicoLayout
@@ -45,4 +47,6 @@ import img from '../../assets/fotos/culturas/hidrovia-tiete/hidrovia-barcaca-luz
     Áreas, equipamentos ou processos que não podem aparecer são definidos antes da captação, e nenhuma
     imagem é publicada no portfólio sem a sua autorização.
   </p>
+
+  <VideoGaleria slot="depois" videos={videosDoTema('hidrovia-tiete')} titulo="Vídeo: logística na hidrovia Tietê" />
 </ServicoLayout>

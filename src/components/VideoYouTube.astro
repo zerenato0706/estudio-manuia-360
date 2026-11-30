@@ -1,0 +1,120 @@
+---
+import { Picture } from 'astro:assets';
+import type { Video } from '../config/videos';
+
+interface Props {
+  video: Video;
+}
+
+const { video } = Astro.props;
+const watch = `https://www.youtube.com/watch?v=${video.id}`;
+---
+
+<figure class="video" data-video={video.id}>
+  <div class="video__frame">
+    <button type="button" class="video__play" aria-label={`Assistir ao vídeo: ${video.titulo}`}>
+      <Picture
+        src={video.capa}
+        alt={video.alt}
+        formats={['avif', 'webp']}
+        widths={[480, 960, 1280]}
+        sizes="(max-width: 760px) 100vw, 50vw"
+        class="video__capa"
+      />
+      <span class="video__icone" aria-hidden="true">
+        <svg viewBox="0 0 68 48" width="68" height="48"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.2.3 34 .3 34 .3s-21.2 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 13 .1 24 .1 24s0 11 1.4 16.3a8.5 8.5 0 0 0 6 6c5.3 1.4 26.5 1.4 26.5 1.4s21.2 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35 67.9 24 67.9 24s0-11-1.4-16.3z" fill="rgba(21,19,15,.78)"/><path d="M45 24 27 14v20z" fill="#efe8dc"/></svg>
+      </span>
+    </button>
+  </div>
+  <figcaption>
+    <strong>{video.titulo}</strong>
+    <span class="muted">{video.descricao}</span>
+    <a href={watch} target="_blank" rel="noopener">Ver no YouTube ↗</a>
+  </figcaption>
+</figure>
+
+<script>
+  // Carrega o YouTube só quando a pessoa clica (página mais leve e sem cookies antes do clique).
+  document.querySelectorAll<HTMLElement>('[data-video]').forEach((fig) => {
+    const btn = fig.querySelector<HTMLButtonElement>('.video__play');
+    btn?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${fig.dataset.video}?autoplay=1&rel=0`;
+      iframe.title = btn.getAttribute('aria-label') ?? 'Vídeo';
+      iframe.allow = 'autoplay; fullscreen; picture-in-picture';
+      iframe.allowFullscreen = true;
+      fig.querySelector('.video__frame')!.replaceChildren(iframe);
+    });
+  });
+</script>
+
+<style>
+  .video {
+    margin: 0;
+  }
+
+  .video__frame {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--bg-raised);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .video__frame :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video__play {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+  }
+
+  .video__play :global(.video__capa) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+
+  .video__play:hover :global(.video__capa) {
+    transform: scale(1.03);
+  }
+
+  .video__icone {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    transition: transform 0.2s;
+  }
+
+  .video__play:hover .video__icone,
+  .video__play:focus-visible .video__icone {
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+
+  figcaption {
+    display: grid;
+    gap: 0.2rem;
+    padding-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  figcaption strong {
+    font-weight: 500;
+  }
+
+  figcaption a {
+    font-size: 0.8125rem;
+  }
+</style>

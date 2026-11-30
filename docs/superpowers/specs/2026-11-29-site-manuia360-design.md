@@ -19,7 +19,7 @@ O site novo tem **dois objetivos**:
 - **Linha de apoio:** "Foto · Vídeo · Drone · Tour 360° — Ribeirão Preto e região." Não usar "todo o Brasil".
 - **O nome continua "Estúdio Manuia 360".** O "360" é ressignificado como *visão 360° do negócio* (foto, vídeo, drone e tour), sem trocar domínio nem marca.
 - **Setores:** agro em primeiro lugar. Indústria e logística em segundo, com página própria (cases: Hidrodomi, indústria de cloro, com tour 360; captação de vídeo para empresa de logística).
-- **Vídeo:** oferecer **captação de imagens** (aéreas e em solo), não "produção completa". A edição, quando necessária, é feita com um editor parceiro.
+- **Vídeo:** oferecer **captação de imagens** (aéreas e em solo), não "produção completa". A edição, quando necessária, é feita pelo próprio fotógrafo (não há editor parceiro).
 - **Provas de credibilidade, em ordem:**
   1. fotógrafo do livro bilíngue *Brasil – O Poder da Cana‑de‑Açúcar*;
   2. imagens vendidas no mundo inteiro pelos bancos de imagens;

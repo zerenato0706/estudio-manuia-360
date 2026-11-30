@@ -8,7 +8,9 @@ test('vídeo: captação, drone homologado, sem prometer produção completa', (
   expect(v).toMatch(/captação/i);
   expect(v).toMatch(/ANAC/);
   expect(v).toMatch(/DECEA/);
-  expect(v).toMatch(/editor parceiro/i);
+  // A edição é feita pelo próprio fotógrafo; não existe editor parceiro.
+  expect(v).not.toMatch(/editor parceiro/i);
+  expect(v).toMatch(/edição também é feita por mim/i);
   expect(v).not.toMatch(/produção completa/i);
 });
 

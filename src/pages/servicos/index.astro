@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ContactCta from '../../components/ContactCta.astro';
+
+const servicos = [
+  {
+    href: '/servicos/fotografia-agro/',
+    title: 'Fotografia para o agronegócio',
+    text: 'Lavouras, colheita, máquinas, estrutura e pessoas, em solo e do alto, para site, relatórios, feiras e redes sociais.',
+  },
+  {
+    href: '/servicos/video-e-drone/',
+    title: 'Vídeo e imagens aéreas com drone',
+    text: 'Captação de vídeo em solo e aérea, com drone homologado na ANAC e cadastrado no DECEA.',
+  },
+  {
+    href: '/servicos/tour-virtual-360/',
+    title: 'Tour virtual 360° e Google Street View',
+    text: 'Visitas virtuais de fazendas, usinas, revendas, indústrias e pousadas, e fotos 360° no Google Maps.',
+  },
+  {
+    href: '/servicos/industria/',
+    title: 'Indústria e logística',
+    text: 'Instalações, processos e operação, com fotografia, vídeo e tour 360°.',
+  },
+];
+---
+
+<BaseLayout
+  title="Serviços de fotografia, vídeo e tour 360°"
+  description="Serviços de fotografia, vídeo com drone e tour virtual 360° para o agronegócio, a indústria e a logística em Ribeirão Preto e região."
+>
+  <header class="container page-header">
+    <span class="kicker">Serviços</span>
+    <h1>Uma visão 360° do seu negócio</h1>
+    <p>
+      Foto, vídeo, drone e tour virtual — os quatro jeitos de mostrar a sua operação, sozinhos ou
+      combinados numa mesma saída a campo.
+    </p>
+  </header>
+
+  <ul class="container servicos">
+    {
+      servicos.map((s, i) => (
+        <li>
+          <a href={s.href}>
+            <span class="servicos__num">0{i + 1}</span>
+            <h2>{s.title}</h2>
+            <p class="muted">{s.text}</p>
+            <span class="servicos__more">Saiba mais →</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <p class="container muted nota">
+    Atendimento em Ribeirão Preto e região. Deslocamento para outras cidades é orçado à parte.
+  </p>
+
+  <ContactCta />
+</BaseLayout>
+
+<style>
+  .servicos {
+    list-style: none;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    padding: 0;
+  }
+
+  .servicos a {
+    display: block;
+    height: 100%;
+    padding: 2.25rem 2rem;
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+
+  .servicos a:hover {
+    background: var(--bg-raised);
+  }
+
+  .servicos h2 {
+    font-size: 1.9rem;
+  }
+
+  .servicos__num {
+    display: block;
+    font-family: var(--font-title);
+    font-size: 2rem;
+    color: var(--accent-light);
+    margin-bottom: 0.75rem;
+  }
+
+  .servicos__more {
+    font-size: 0.875rem;
+    color: var(--accent-light);
+  }
+
+  .nota {
+    margin-top: 1.5rem;
+  }
+
+  @media (max-width: 760px) {
+    .servicos {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

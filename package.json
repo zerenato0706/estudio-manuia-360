@@ -1,0 +1,26 @@
+{
+  "name": "estudio-manuia-360",
+  "type": "module",
+  "version": "0.0.1",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "test": "astro build && vitest run"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.6",
+    "@fontsource/cormorant-garamond": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "astro": "^7.4.13"
+  },
+  "devDependencies": {
+    "cheerio": "^1.2.0",
+    "image-size": "^2.2.0",
+    "vitest": "^5.1.2"
+  }
+}

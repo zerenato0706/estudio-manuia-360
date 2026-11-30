@@ -144,8 +144,12 @@ Baseada nas referências: isaacmillerphotography.com, jonesphoto.ca, elliemorris
   - hoje o site está na Hostinger, e o usuário quer reduzir custo;
   - proposta: hospedagem estática gratuita (Cloudflare Pages ou Netlify) com o domínio atual;
   - o plano da Hostinger **só é cancelado depois** que site, tours e e-mail estiverem migrados e testados;
-  - **prazo:** a renovação é em janeiro ou fevereiro de 2027 (o usuário vai conferir a data exata); a migração deve terminar antes disso;
-  - se não der tempo, renovar pelo período mais curto disponível em vez de um ano.
+  - **datas confirmadas (2026-11-30):**
+    - **Hostinger:** plano WordPress Starter, renovação automática em **24/02/2027**, R$ 467,88;
+    - **domínio** estudiomanuia360.com.br: registrado no **Registro.br**, vence em **04/02/2027**. Os servidores de nome (DNS) apontam hoje para a Hostinger (`ns1/ns2.dns-parking.com`);
+  - **prazo:** a migração deve estar concluída e testada até o fim de janeiro de 2027;
+  - **o domínio precisa ser renovado no Registro.br até 04/02/2027**, independentemente da migração;
+  - desligar a renovação automática da Hostinger só depois da migração verificada, e antes de 24/02/2027.
   - Ver seção 8 sobre os tours.
 - **E-mail** (contato@estudiomanuia360.com.br):
   - **decisão do usuário:** encaminhar as mensagens recebidas para o Gmail dele; a caixa da Hostinger quase não é usada;

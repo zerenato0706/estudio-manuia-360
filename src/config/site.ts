@@ -28,7 +28,7 @@ export const site = {
    */
   depoimentos: [] as { nome: string; texto: string; empresa?: string; fonte: 'google' | 'direto' }[],
   /** Chave pública do Web3Forms (criada pelo dono do site). Vazia = sem formulário, só WhatsApp e e-mail. */
-  formAccessKey: '',
+  formAccessKey: '62df6a60-0925-488a-be21-cf08382937ff',
   /** Token do Cloudflare Web Analytics. Vazio = nenhum script de analytics. */
   analyticsToken: '',
 } as const;

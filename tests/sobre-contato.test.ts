@@ -21,10 +21,14 @@ test('contato: WhatsApp com mensagem, e-mail e promessa de resposta', () => {
   expect(c('main').text()).toContain('(16) 98219-1971');
 });
 
-test('sem chave do formulário, mostra aviso em vez de um formulário que não envia', () => {
+test('formulário ativo envia para o Web3Forms com a chave e volta para a página de obrigado', () => {
   const c = loadPage('/contato/');
-  expect(c('main form')).toHaveLength(0);
-  expect(c('main [data-form-indisponivel]').text()).toMatch(/WhatsApp|e-mail/);
+  const form = c('main form[action="https://api.web3forms.com/submit"][method="POST"]');
+  expect(form).toHaveLength(1);
+  expect(form.find('input[name="access_key"]').attr('value')).toMatch(/^[0-9a-f-]{36}$/);
+  expect(form.find('input[name="redirect"]').attr('value')).toBe('https://estudiomanuia360.com.br/contato/obrigado/');
+  for (const n of ['nome', 'email', 'mensagem']) expect(form.find(`[name="${n}"][required]`)).toHaveLength(1);
+  expect(form.find('input[name="botcheck"]')).toHaveLength(1);
 });
 
 test('página de agradecimento existe e não é indexada', () => {

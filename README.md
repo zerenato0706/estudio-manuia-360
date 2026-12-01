@@ -12,7 +12,7 @@ Projetado e construído do zero com [Astro](https://astro.build) e Claude Code.
 - **SEO local:** dados estruturados `ProfessionalService` (com área de atendimento, sem endereço) e `Book`, sitemap, canonical e Open Graph.
 - **Acessível:** menu com teclado e leitor de tela, galeria com ampliação em `<dialog>` (setas, Esc, foco devolvido), contraste AA verificado por teste.
 - **Sem cookies:** sem banner de cookies; analytics opcional e sem cookies (Cloudflare Web Analytics).
-- **81 testes** (Vitest + Cheerio) rodando sobre o HTML gerado: SEO de cada página, cópia obrigatória, regras de conteúdo, redirecionamentos e contraste.
+- **130 testes** (Vitest + Cheerio) rodando sobre o HTML gerado: SEO de cada página, cópia obrigatória, regras de conteúdo, redirecionamentos dos 29 tours e contraste.
 
 ## Comandos
 
@@ -31,16 +31,39 @@ src/content/            textos: culturas, projetos, tours, diario
 src/assets/fotos/       fotos (versões web, nunca originais)
 src/pages/              páginas e rotas
 src/components/         galeria, cabeçalho, rodapé, SEO, tour 360…
-src/lib/                regras de conteúdo, menu, dados estruturados
+src/lib/                regras de conteúdo, menu, dados estruturados, redirecionamentos
+scripts/                checagem de imagens, gerador do _redirects, verificação da migração
 tests/                  testes sobre o HTML gerado
 docs/superpowers/       documento de design e plano de construção
 ```
 
-## ⚠️ Antes de mexer no domínio
+## Hospedagem (tudo no Cloudflare desde 01/12/2026)
 
-**Não aponte o domínio estudiomanuia360.com.br para o site novo antes da Parte 2 (migração).** Hoje os 12 tours 360 estão na hospedagem antiga (Hostinger), em endereços como `/hidrodomi/index.htm`, e o site novo os exibe a partir de lá (`toursBaseUrl` em `src/config/site.ts`). Se o domínio mudar antes de os tours serem migrados e redirecionados, todos os tours e os links antigos que os clientes divulgaram param de funcionar. O mesmo vale para o e-mail contato@, que ainda está na Hostinger.
+| Parte | Onde fica |
+|---|---|
+| Domínio | Registro.br, com servidores DNS do Cloudflare (`jamie`/`owen.ns.cloudflare.com`) |
+| Site | Cloudflare Pages, projeto `estudio-manuia-360`, publicado a cada push no `main`. O `www` redireciona (301) para o endereço sem `www` |
+| Tours 360 | Cloudflare R2, bucket `manuia-tours`, em `https://tours.estudiomanuia360.com.br/<pasta>/index.htm`, fora do Google (`X-Robots-Tag: noindex`) |
+| Links antigos | `public/_redirects` leva `/<pasta>`, `/<pasta>/` e `/<pasta>/...` (endereços da Hostinger) para o R2, além de `/wp-content/uploads/...` e das páginas do WordPress |
+| E-mail | Cloudflare Email Routing: qualquer endereço `@estudiomanuia360.com.br` vai para o Gmail do dono |
+| Google | Search Console, propriedade de domínio (verificada por TXT no DNS), com o sitemap enviado |
 
-- [ ] Conferir a data de renovação da Hostinger (janeiro ou fevereiro de 2027): a migração precisa terminar antes.
+Para conferir tudo no ar: `node scripts/verificar-migracao.mjs completa`. Ele testa o site, o `www`, os 29 tours nos três formatos de link antigo, as imagens antigas e o MX/SPF do e-mail.
+
+### Como publicar um tour 360 novo
+
+1. Envie a pasta exportada do 3DVista para o R2 (o remoto `r2` do rclone já está configurado):
+   `rclone copy "<pasta do tour>" r2:manuia-tours/<nome-da-pasta> --transfers 32`
+2. Confira: `rclone check "<pasta do tour>" r2:manuia-tours/<nome-da-pasta> --one-way` (esperado: `0 differences found`).
+3. Crie `src/content/tours/<nome>.md` (copie um existente) com `tourPath: <nome-da-pasta>` e a capa em `src/assets/fotos/tours/`.
+4. Rode `npm run redirects` e `npm test`, faça o commit e o push.
+
+Tours de teste para clientes (fora da galeria): acrescente a pasta em `src/config/tours-teste.json` em vez de criar o `.md`.
+
+### Datas
+
+- [ ] Renovar o domínio no Registro.br até **04/02/2027**.
+- [ ] Desligar a renovação automática da Hostinger antes de **24/02/2027**, depois de guardar o backup em dois lugares (`D:\Backups\Hostinger-2026-12` + HD externo ou nuvem). Ao cancelar, apague no Cloudflare os registros que ainda apontam para a Hostinger (`ftp`, `autoconfig`, `autodiscover` e `hostingermail-*._domainkey`).
 
 ## Pendências de conteúdo
 
@@ -49,7 +72,7 @@ docs/superpowers/       documento de design e plano de construção
 - [ ] Foto do José Renato em campo (Sobre e Serviços) e fotos de bastidor
 - [ ] Fotos da indústria (Hidrodomi) e da logística
 - [x] Capas dos tours 360 (miniaturas do site antigo)
-- [ ] Chave do Web3Forms em `src/config/site.ts` (`formAccessKey`) para ativar o formulário
+- [x] Chave do Web3Forms em `src/config/site.ts` (`formAccessKey`) para ativar o formulário
 - [ ] Depoimentos (Larizi, Hidrodomi, Sarandi, FCFRP-USP) e trechos das avaliações do Google em `site.depoimentos`
 - [ ] Token do Cloudflare Web Analytics (opcional)
 

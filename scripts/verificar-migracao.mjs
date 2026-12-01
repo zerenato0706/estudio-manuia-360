@@ -6,7 +6,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import https from 'node:https';
-import { Resolver } from 'node:dns';
+import { Resolver, promises as dnsPromises } from 'node:dns';
 
 const SITE = 'https://estudiomanuia360.com.br';
 const TOURS = 'https://tours.estudiomanuia360.com.br';
@@ -15,6 +15,8 @@ const UPLOAD = '/wp-content/uploads/2023/02/construtorapassoni_edificioaquarela_
 
 const resolver = new Resolver();
 resolver.setServers(['1.1.1.1', '8.8.8.8']);
+const resolverP = new dnsPromises.Resolver();
+resolverP.setServers(['1.1.1.1', '8.8.8.8']);
 function lookup(host, opts, cb) {
   resolver.resolve4(host, (err, ips) => {
     if (err || !ips.length) return cb(err ?? new Error(`sem IP para ${host}`));
@@ -114,6 +116,25 @@ async function faseCompleta(lista) {
 
   const okU = await redireciona(`${SITE}${UPLOAD}`, `${TOURS}${UPLOAD}`);
   console.log(okU ? 'redirecionamento de uploads OK' : 'redirecionamento de uploads FALHOU');
+
+  // E-mail: Cloudflare Email Routing (MX route1/2/3 e um único SPF com o include do Cloudflare).
+  const dominio = new URL(SITE).hostname;
+  const mx = await resolverP.resolveMx(dominio).catch(() => []);
+  const hosts = mx.map((m) => m.exchange.toLowerCase()).sort();
+  const okMx = confere(
+    hosts.length === 3 && hosts.every((h) => /^route[123]\.mx\.cloudflare\.net$/.test(h)),
+    'MX',
+    `encontrado: ${hosts.join(', ') || 'nenhum'}`,
+  );
+  const spfs = (await resolverP.resolveTxt(dominio).catch(() => []))
+    .map((partes) => partes.join(''))
+    .filter((t) => t.startsWith('v=spf1'));
+  const okSpf = confere(
+    spfs.length === 1 && spfs[0].includes('include:_spf.mx.cloudflare.net'),
+    'SPF',
+    `encontrado: ${spfs.join(' | ') || 'nenhum'}`,
+  );
+  console.log(okMx && okSpf ? 'e-mail (MX e SPF) OK' : 'e-mail (MX/SPF) FALHOU');
 }
 
 const fase = process.argv[2];

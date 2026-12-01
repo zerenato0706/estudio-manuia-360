@@ -14,7 +14,12 @@ test('hero com frase principal, linha de apoio e botão de contato', () => {
 
 test('destaque do livro com a série citando só o café', () => {
   expect($('a[href="/projetos/brasil-o-poder-da-cana-de-acucar/"]').length).toBeGreaterThan(0);
-  expect($('main').text()).toContain('39 fotografias de José Renato Slompo');
+  // O livro é da autora; o fotógrafo é um dos participantes (39 das imagens são dele).
+  const destaque = $('.livro').text();
+  expect(destaque).toContain('Larizí Srobíra');
+  expect(destaque).toMatch(/um dos fotógrafos/);
+  expect(destaque).toMatch(/39 imagens/);
+  expect(destaque).not.toMatch(/Livro bilíngue com 39 fotografias/);
   expect($('main').text()).toMatch(/próximo é sobre o café/);
   // Só o café pode ser citado como próximo volume da série.
   const livro = $('.livro').text();

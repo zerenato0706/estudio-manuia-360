@@ -44,7 +44,7 @@ Ribeirão Preto e as cidades ao redor formam um dos maiores polos de cana-de-aç
 
 Boa parte destas imagens foi feita com drone. Do alto, a colheita mecanizada revela a coordenação entre colhedora e transbordo, as curvas de nível desenham o relevo e a mata preservada aparece entre os talhões. Em solo, a câmera chega perto: a gema que brota no nó do colmo, os canhões de irrigação depois do corte, a luz do fim de tarde sobre as máquinas.
 
-Várias destas fotografias estão publicadas no livro bilíngue *Brasil – O Poder da Cana-de-Açúcar* (*Brazil – The Power of Sugarcane*), que reúne 39 imagens de José Renato Slompo.
+Várias destas fotografias estão publicadas no livro bilíngue *Brasil – O Poder da Cana-de-Açúcar* (*Brazil – The Power of Sugarcane*), da autora Larizí Srobíra, do qual José Renato Slompo é um dos fotógrafos, com 39 imagens.
 
 ## Para quem são estas imagens
 

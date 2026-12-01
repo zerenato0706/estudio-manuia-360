@@ -3,8 +3,8 @@ title: Brasil – O Poder da Cana-de-Açúcar
 titleEn: Brazil – The Power of Sugarcane
 status: publicado
 ordem: 1
-description: Livro bilíngue sobre a cana-de-açúcar no Brasil, com 39 fotografias de José Renato Slompo. Ficha completa, galeria e sobre o projeto.
-resumo: Livro bilíngue com 39 fotografias de José Renato Slompo. Primeiro volume de uma série sobre as culturas do agro brasileiro — o próximo é sobre o café.
+description: Livro bilíngue da autora Larizí Srobíra sobre a cana-de-açúcar no Brasil, com participação de José Renato Slompo como um dos fotógrafos. Ficha completa, galeria e sobre o projeto.
+resumo: Livro bilíngue da autora Larizí Srobíra. José Renato Slompo é um dos fotógrafos da obra, com 39 imagens publicadas. Primeiro volume de uma série sobre as culturas do agro brasileiro — o próximo é sobre o café.
 capa: ../../assets/fotos/projetos/brasil-o-poder-da-cana-de-acucar/capa.jpg
 ficha:
   autora: Larizí Srobíra
@@ -56,4 +56,4 @@ fotos:
 
 O convite para o projeto veio a partir de imagens que a autora encontrou em bancos de imagens internacionais. Ao longo das saídas a campo pela região de Ribeirão Preto, as fotografias foram feitas em solo e com drone, buscando mostrar a escala da produção e, ao mesmo tempo, os detalhes que passam despercebidos.
 
-O livro reúne 39 fotografias de José Renato Slompo, ao lado de imagens de Mailson Pignata e de empresas do setor. É o primeiro volume de uma série sobre as culturas do agro brasileiro — o próximo é sobre o café.
+José Renato Slompo é um dos fotógrafos do livro: 39 das imagens publicadas são dele. As demais são de Mailson Pignata e de empresas do setor. É o primeiro volume de uma série sobre as culturas do agro brasileiro — o próximo é sobre o café.

@@ -11,11 +11,22 @@ test('página do livro traz a ficha bibliográfica completa', () => {
     '180',
     'Larizí Srobíra',
     'Fotografia: Mailson Pignata e José Renato Slompo',
-    '39 fotografias de José Renato Slompo',
     'Brazil – The Power of Sugarcane',
   ])
     expect(t).toContain(s);
   expect(t).toMatch(/próximo é sobre o café/);
+  // Participação, não autoria: um dos fotógrafos, com 39 das imagens.
+  expect(t).toMatch(/José Renato Slompo é um dos fotógrafos/);
+  expect(t).toMatch(/39 das imagens/);
+  expect(t).toMatch(/participação de José Renato Slompo/i);
+});
+
+test('nenhuma página dá a entender que o livro só tem fotos dele', () => {
+  for (const p of ['/', '/projetos/', '/projetos/brasil-o-poder-da-cana-de-acucar/', '/portfolio/cana-de-acucar/', '/sobre/', '/servicos/fotografia-agro/']) {
+    const $ = loadPage(p);
+    const tudo = $('main').text() + ($('meta[name="description"]').attr('content') ?? '');
+    expect(tudo, p).not.toMatch(/com 39 fotografias de|reúne 39|39 fotografias minhas|que tem 39/i);
+  }
 });
 
 test('livro tem JSON-LD do tipo Book com ISBN', () => {

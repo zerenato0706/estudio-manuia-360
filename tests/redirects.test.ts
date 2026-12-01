@@ -31,8 +31,12 @@ test('a home leva o antigo /#contato para /contato/', () => {
   expect(loadPage('/')('script').text()).toContain("location.hash === '#contato'");
 });
 
-test('gera duas regras por pasta: com splat e sem barra final', () => {
+test('gera três regras por pasta: barra final, com splat e sem barra final', () => {
+  // A pasta com barra final vem ANTES do splat: no Pages vale a primeira regra que casa,
+  // e /hidrodomi/* casaria /hidrodomi/ com splat vazio → tours.../hidrodomi/ (404 no R2,
+  // que não abre index.htm sozinho como a Hostinger abria).
   expect(regrasRedirectTours(['hidrodomi'], BASE)).toEqual([
+    `/hidrodomi/ ${BASE}/hidrodomi/index.htm 301`,
     `/hidrodomi/* ${BASE}/hidrodomi/:splat 301`,
     `/hidrodomi ${BASE}/hidrodomi/index.htm 301`,
   ]);
@@ -54,6 +58,9 @@ test('_redirects cobre as 29 pastas (23 publicadas + 6 testes) e o wp-content/up
   const publicadas = pastasPublicadas();
   expect(publicadas.length + teste.length).toBe(29);
   for (const p of [...publicadas, ...teste]) {
+    const barra = r.indexOf(`/${p}/ ${BASE}/${p}/index.htm 301`);
+    expect(barra).toBeGreaterThanOrEqual(0);
+    expect(barra).toBeLessThan(r.indexOf(`/${p}/* `));
     expect(r).toContain(`/${p}/* ${BASE}/${p}/:splat 301`);
     expect(r).toContain(`/${p} ${BASE}/${p}/index.htm 301`);
   }

@@ -54,7 +54,10 @@ Para conferir tudo no ar: `node scripts/verificar-migracao.mjs completa`. Ele te
 
 1. Envie a pasta exportada do 3DVista para o R2 (o remoto `r2` do rclone já está configurado):
    `rclone copy "<pasta do tour>" r2:manuia-tours/<nome-da-pasta> --transfers 32`
-2. Confira: `rclone check "<pasta do tour>" r2:manuia-tours/<nome-da-pasta> --one-way` (esperado: `0 differences found`).
+   **Se o tour tiver vídeo** (arquivos `.m3u8` e `.ts` em `media/`), reenvie esses arquivos com o tipo certo. No Windows o rclone os marca errado, e aí o vídeo não toca no iPhone:
+   `rclone copy "<pasta do tour>" r2:manuia-tours/<nome-da-pasta> --include "*.m3u8" --ignore-times --header-upload "Content-Type: application/vnd.apple.mpegurl"`
+   `rclone copy "<pasta do tour>" r2:manuia-tours/<nome-da-pasta> --include "*.ts" --ignore-times --header-upload "Content-Type: video/mp2t"`
+2. Confira: `rclone check "<pasta do tour>" r2:manuia-tours/<nome-da-pasta> --one-way --exclude ".DS_Store" --exclude "Thumbs.db"` (esperado: `0 differences found`).
 3. Crie `src/content/tours/<nome>.md` (copie um existente) com `tourPath: <nome-da-pasta>` e a capa em `src/assets/fotos/tours/`.
 4. Rode `npm run redirects` e `npm test`, faça o commit e o push.
 

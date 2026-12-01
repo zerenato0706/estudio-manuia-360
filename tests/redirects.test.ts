@@ -42,21 +42,22 @@ test('gera três regras por pasta: barra final, com splat e sem barra final', ()
   ]);
 });
 
-test('lista de tours de teste tem as 6 pastas combinadas', () => {
-  expect(teste).toEqual([
+test('lista de tours de teste mantém as 6 pastas combinadas (novas podem entrar)', () => {
+  expect(teste).toEqual(expect.arrayContaining([
     'cafebazilli',
     'edificioaquarela',
     'gamtransportes',
     'hidrodomi360',
     'rdrtransportes',
     'tour360_spinagro',
-  ]);
+  ]));
 });
 
-test('_redirects cobre as 29 pastas (23 publicadas + 6 testes) e o wp-content/uploads', () => {
+test('_redirects cobre todas as pastas (publicadas + testes, nunca menos que as 29 migradas) e o wp-content/uploads', () => {
   const r = readDist('_redirects');
   const publicadas = pastasPublicadas();
-  expect(publicadas.length + teste.length).toBe(29);
+  // 29 = pastas que vieram da Hostinger (23 publicadas + 6 testes); tours novos só somam.
+  expect(publicadas.length + teste.length).toBeGreaterThanOrEqual(29);
   for (const p of [...publicadas, ...teste]) {
     const barra = r.indexOf(`/${p}/ ${BASE}/${p}/index.htm 301`);
     expect(barra).toBeGreaterThanOrEqual(0);

@@ -1,4 +1,4 @@
-// Gera public/_redirects: páginas do site antigo + os 29 tours (publicados e de teste) + wp-content/uploads.
+// Gera public/_redirects: páginas do site antigo + todos os tours (publicados e de teste) + wp-content/uploads.
 // Rode `npm run redirects` sempre que um tour for adicionado ou removido.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';

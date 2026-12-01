@@ -1,5 +1,5 @@
 // Confere a migração no ar (não roda no build nem nos testes).
-//   node scripts/verificar-migracao.mjs tours     → os 29 tours e o wp-content/uploads no R2
+//   node scripts/verificar-migracao.mjs tours     → todos os tours (29 ou mais) e o wp-content/uploads no R2
 //   node scripts/verificar-migracao.mjs completa  → tudo acima + site, www e redirecionamentos no domínio oficial
 // Sai com código 1 e lista o que falhou.
 // O DNS é consultado direto no Cloudflare/Google, para não depender do cache do roteador local.
@@ -53,7 +53,7 @@ function confere(ok, oque, detalhe) {
   return ok;
 }
 
-/** Em lotes, para não abrir 29 conexões de uma vez. */
+/** Em lotes, para não abrir uma conexão por tour de uma vez. */
 async function emLotes(itens, n, fn) {
   const out = [];
   for (let i = 0; i < itens.length; i += n) out.push(...(await Promise.all(itens.slice(i, i + n).map(fn))));
@@ -143,7 +143,8 @@ if (!['tours', 'completa'].includes(fase)) {
   process.exit(2);
 }
 const lista = pastas();
-confere(lista.length === 29, 'lista de pastas', `${lista.length} pastas (esperado 29)`);
+// 29 = pastas migradas da Hostinger; tours novos só somam.
+confere(lista.length >= 29 && new Set(lista).size === lista.length, 'lista de pastas', `${lista.length} pastas (esperado 29 ou mais, sem repetidas)`);
 await faseTours(lista);
 if (fase === 'completa') await faseCompleta(lista);
 

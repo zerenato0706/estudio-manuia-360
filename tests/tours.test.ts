@@ -1,11 +1,16 @@
+import { readdirSync } from 'node:fs';
 import { expect, test } from 'vitest';
 import { loadPage } from './helpers/dist';
 
-test('índice lista os 23 tours publicados no site antigo, agro e indústria primeiro', () => {
+/** Tours publicados = arquivos .md em src/content/tours (23 vieram do site antigo; novos só somam). */
+const PUBLICADOS = readdirSync('src/content/tours').filter((f) => f.endsWith('.md')).length;
+
+test('índice lista todos os tours publicados (no mínimo os 23 do site antigo), agro e indústria primeiro', () => {
   const $ = loadPage('/tours/');
   const links = $('main a[href^="/tours/"]').toArray().map((el) => $(el).attr('href'));
   const unicos = [...new Set(links)];
-  expect(unicos.length).toBe(23);
+  expect(PUBLICADOS).toBeGreaterThanOrEqual(23);
+  expect(unicos.length).toBe(PUBLICADOS);
   expect(unicos[0]).toBe('/tours/sarandi-tratores/');
   expect(unicos).toContain('/tours/villa-sucree-acacias/');
   expect(unicos).toContain('/tours/3r-odontologia/');
@@ -15,7 +20,7 @@ test('índice agrupa os tours por setor, cada grupo com título', () => {
   const $ = loadPage('/tours/');
   const grupos = $('main [data-setor] h2').toArray().map((h) => $(h).text().trim());
   expect(grupos).toEqual(['Agro e indústria', 'Instituições', 'Turismo e eventos', 'Comércio e serviços']);
-  expect($('main ul img').length).toBe(23);
+  expect($('main ul img').length).toBe(PUBLICADOS);
 });
 
 test('tour com endereço antigo em http://www também usa o endereço padrão https', () => {

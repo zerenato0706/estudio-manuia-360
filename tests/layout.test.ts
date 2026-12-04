@@ -24,6 +24,18 @@ test('títulos são únicos', () => {
 
 test('menu acessível no celular', () => {
   const $ = loadPage('/');
-  expect($('header button[aria-controls][aria-expanded="false"]')).toHaveLength(1);
+  expect($('header button.menu-toggle[aria-controls][aria-expanded="false"]')).toHaveLength(1);
   expect($('header nav a[href="/contato/"]').length).toBeGreaterThan(0);
+});
+
+test('no celular, o submenu do Portfólio começa fechado e abre por um botão próprio', () => {
+  const $ = loadPage('/');
+  const botao = $('header nav button.nav__sub-toggle');
+  expect(botao).toHaveLength(1);
+  expect(botao.attr('aria-expanded')).toBe('false');
+  expect(botao.attr('aria-label')).toBe('Mostrar as culturas do Portfólio');
+  const sub = $(`#${botao.attr('aria-controls')}`);
+  expect(sub.is('ul.nav__sub')).toBe(true);
+  // O link do Portfólio continua levando à página do portfólio.
+  expect(botao.closest('li').children('a.nav__link').attr('href')).toBe('/portfolio/');
 });

@@ -31,7 +31,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
     <nav id="menu-principal" class="nav" aria-label="Menu principal">
       <ul class="nav__list">
         {
-          nav.map((item) => (
+          nav.map((item, i) => (
             <li class:list={['nav__item', { 'nav__item--has-children': item.children }]}>
               <a
                 href={item.href}
@@ -41,7 +41,19 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
                 {item.label}
               </a>
               {item.children && (
-                <ul class="nav__sub">
+                <button
+                  class="nav__sub-toggle"
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls={`submenu-${i}`}
+                  aria-label={`Mostrar as culturas do ${item.label}`}
+                  data-rotulo={item.label}
+                >
+                  <span class="nav__sub-seta" aria-hidden="true" />
+                </button>
+              )}
+              {item.children && (
+                <ul class="nav__sub" id={`submenu-${i}`}>
                   {item.children.map((child) => (
                     <li>
                       <a href={child.href} aria-current={current === child.href ? 'page' : undefined}>
@@ -77,6 +89,20 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
       }
     });
   }
+
+  // No celular, cada submenu (o do Portfólio) começa fechado e abre pela setinha ao lado do nome.
+  document.querySelectorAll<HTMLButtonElement>('.nav__sub-toggle').forEach((botao) => {
+    const item = botao.closest('.nav__item');
+    botao.addEventListener('click', () => {
+      const abrir = botao.getAttribute('aria-expanded') !== 'true';
+      botao.setAttribute('aria-expanded', String(abrir));
+      botao.setAttribute(
+        'aria-label',
+        `${abrir ? 'Esconder' : 'Mostrar'} as culturas do ${botao.dataset.rotulo ?? ''}`,
+      );
+      item?.classList.toggle('is-sub-open', abrir);
+    });
+  });
 </script>
 
 <style>
@@ -190,9 +216,16 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
     font-size: 0.875rem;
   }
 
-  .nav__item--has-children:hover .nav__sub,
-  .nav__item--has-children:focus-within .nav__sub {
-    display: block;
+  /* No computador o submenu abre ao passar o mouse ou com o foco do teclado. */
+  @media (min-width: 1021px) {
+    .nav__item--has-children:hover .nav__sub,
+    .nav__item--has-children:focus-within .nav__sub {
+      display: block;
+    }
+  }
+
+  .nav__sub-toggle {
+    display: none;
   }
 
   .menu-toggle {
@@ -269,23 +302,72 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
       color: var(--accent-light);
     }
 
-    .nav__sub {
+    /* Nome e setinha na mesma linha; a lista das culturas embaixo, fechada até tocar na setinha. */
+    .nav__item--has-children {
+      display: grid;
+      grid-template-columns: 1fr 44px;
+      align-items: center;
+    }
+
+    .nav__sub-toggle {
       display: block;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav__sub-seta {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 9px;
+      height: 9px;
+      border-right: 1.5px solid var(--text);
+      border-bottom: 1.5px solid var(--text);
+      transform: translate(-50%, -70%) rotate(45deg);
+      transition: transform 0.2s ease;
+    }
+
+    .is-sub-open .nav__sub-seta {
+      transform: translate(-50%, -30%) rotate(-135deg);
+    }
+
+    .nav__sub {
+      display: none;
+      grid-column: 1 / -1;
       position: static;
       background: none;
       border: 0;
       padding: 0 0 0.5rem 1rem;
     }
+
+    .is-sub-open .nav__sub {
+      display: block;
+    }
   }
 
-  /* Sem JavaScript o menu fica sempre visível no celular. */
+  @media (max-width: 1020px) and (prefers-reduced-motion: reduce) {
+    .nav__sub-seta {
+      transition: none;
+    }
+  }
+
+  /* Sem JavaScript o menu fica sempre visível no celular, com os submenus abertos. */
   @media (max-width: 1020px) {
     :global(html:not(.js)) .nav {
       display: block;
       position: static;
     }
-    :global(html:not(.js)) .menu-toggle {
+    :global(html:not(.js)) .menu-toggle,
+    :global(html:not(.js)) .nav__sub-toggle {
       display: none;
+    }
+    :global(html:not(.js)) .nav__sub {
+      display: block;
     }
   }
 </style>

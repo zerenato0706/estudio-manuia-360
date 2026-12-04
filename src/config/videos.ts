@@ -2,8 +2,8 @@ import type { ImageMetadata } from 'astro';
 import capaCana from '../assets/fotos/videos/jPw-hqYNonk.jpg';
 import capaCafeColheita from '../assets/fotos/videos/1Oa7QDcnSEg.jpg';
 import capaCafeTrator from '../assets/fotos/videos/fgReEvqUKlU.jpg';
-// A hidrovia não tem capa em alta no YouTube: usa uma foto do ensaio.
-import capaHidrovia from '../assets/fotos/culturas/hidrovia-tiete/hidrovia-tres-barcacas.jpg';
+// Quadro do próprio vídeo, sem o texto da miniatura do YouTube.
+import capaHidrovia from '../assets/fotos/videos/6znT9DJfk-E.jpg';
 
 export interface Video {
   /** ID do vídeo no YouTube (canal estudiomanuia360). */
@@ -19,11 +19,11 @@ export interface Video {
 /** Trechos de captação, na ordem da galeria da página de vídeo. */
 export const videos: Video[] = [
   {
-    id: 'RwiukRowOws',
-    titulo: 'Hidrovia Tietê-Paraná',
-    descricao: 'Voo de drone sobre um comboio de barcaças no Rio Tietê. 34 s, captado em 4K.',
+    id: '6znT9DJfk-E',
+    titulo: 'Hidrovia Tietê-Paraná vista do alto',
+    descricao: 'Comboios de barcaças com grãos e cana no Rio Tietê, com dados da hidrovia na tela. 82 s, captado em 4K.',
     capa: capaHidrovia,
-    alt: 'Três barcaças em fila vistas de cima no Rio Tietê, capa do vídeo da hidrovia',
+    alt: 'Empurrador e três barcaças carregadas de cana subindo o Rio Tietê, vistos do alto, capa do vídeo da hidrovia',
     temas: ['hidrovia-tiete'],
   },
   {

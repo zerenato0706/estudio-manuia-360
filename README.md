@@ -47,6 +47,7 @@ docs/superpowers/       documento de design e plano de construção
 | Links antigos | `public/_redirects` leva `/<pasta>`, `/<pasta>/` e `/<pasta>/...` (endereços da Hostinger) para o R2, além de `/wp-content/uploads/...` e das páginas do WordPress |
 | E-mail | Cloudflare Email Routing: qualquer endereço `@estudiomanuia360.com.br` vai para o Gmail do dono |
 | Google | Search Console, propriedade de domínio (verificada por TXT no DNS), com o sitemap enviado |
+| Visitas | Cloudflare Web Analytics (Observability → Web analytics), sem cookies. O Google Analytics antigo (G-52PL59L0RP, outra conta) só recebe dados de 3 tours |
 
 Para conferir tudo no ar: `node scripts/verificar-migracao.mjs completa`. Ele testa o site, o `www`, os 29 tours nos três formatos de link antigo, as imagens antigas e o MX/SPF do e-mail.
 
@@ -77,7 +78,7 @@ Tours de teste para clientes (fora da galeria): acrescente a pasta em `src/confi
 - [x] Capas dos tours 360 (miniaturas do site antigo)
 - [x] Chave do Web3Forms em `src/config/site.ts` (`formAccessKey`) para ativar o formulário
 - [ ] Depoimentos (Larizi, Hidrodomi, Sarandi, FCFRP-USP) e trechos das avaliações do Google em `site.depoimentos`
-- [ ] Token do Cloudflare Web Analytics (opcional)
+- [x] Cloudflare Web Analytics: ligado pelo próprio Cloudflare ("Automatic setup"), sem cookies. Não ponha `analyticsToken` em `src/config/site.ts`, senão as visitas contam em dobro.
 
 ## Como publicar no Diário de campo
 

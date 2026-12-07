@@ -45,7 +45,7 @@ docs/superpowers/       documento de design e plano de construção
 | Site | Cloudflare Pages, projeto `estudio-manuia-360`, publicado a cada push no `main`. O `www` redireciona (301) para o endereço sem `www` |
 | Tours 360 | Cloudflare R2, bucket `manuia-tours`, em `https://tours.estudiomanuia360.com.br/<pasta>/index.htm`, fora do Google (`X-Robots-Tag: noindex`) |
 | Links antigos | `public/_redirects` leva `/<pasta>`, `/<pasta>/` e `/<pasta>/...` (endereços da Hostinger) para o R2, além de `/wp-content/uploads/...` e das páginas do WordPress |
-| E-mail | Cloudflare Email Routing: qualquer endereço `@estudiomanuia360.com.br` vai para o Gmail do dono |
+| E-mail | Recebe: Cloudflare Email Routing (qualquer `@estudiomanuia360.com.br` vai para o Gmail do dono). Envia: Gmail "Enviar e-mail como" contato@ pelo smtp.gmail.com (senha de app). SPF: `include:_spf.mx.cloudflare.net include:_spf.google.com` |
 | Google | Search Console, propriedade de domínio (verificada por TXT no DNS), com o sitemap enviado |
 | Visitas | Cloudflare Web Analytics (Observability → Web analytics), sem cookies. O Google Analytics antigo (G-52PL59L0RP, outra conta) só recebe dados de 3 tours |
 

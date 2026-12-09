@@ -4,6 +4,7 @@ import capaCafeColheita from '../assets/fotos/videos/1Oa7QDcnSEg.jpg';
 import capaCafeTrator from '../assets/fotos/videos/fgReEvqUKlU.jpg';
 // Quadro do próprio vídeo, sem o texto da miniatura do YouTube.
 import capaHidrovia from '../assets/fotos/videos/6znT9DJfk-E.jpg';
+import capaAmendoim from '../assets/fotos/videos/GbWhRhuIcgw.jpg';
 
 export interface Video {
   /** ID do vídeo no YouTube (canal estudiomanuia360). */
@@ -16,8 +17,16 @@ export interface Video {
   temas: string[];
 }
 
-/** Trechos de captação, na ordem da galeria da página de vídeo. */
+/** Vídeos, na ordem da galeria da página de vídeo. */
 export const videos: Video[] = [
+  {
+    id: 'GbWhRhuIcgw',
+    titulo: 'Amendoim: a pulverização vista do alto',
+    descricao: 'Pulverização do amendoim entre canaviais, com narração e dados da cultura na tela. 79 s, captado em 4K.',
+    capa: capaAmendoim,
+    alt: 'Trator com pulverizador de barras abertas avançando sobre a lavoura de amendoim, visto do alto, capa do vídeo',
+    temas: ['amendoim'],
+  },
   {
     id: '6znT9DJfk-E',
     titulo: 'Hidrovia Tietê-Paraná vista do alto',

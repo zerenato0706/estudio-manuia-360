@@ -29,7 +29,7 @@ const { Content } = await render(cultura);
 
   <section class="container" aria-label={`Fotografias de ${data.title}`}>
     <Gallery photos={data.fotos} />
-    <VideoGaleria videos={videosDoTema(cultura.id)} titulo="Vídeo" />
+    <VideoGaleria videos={videosDoTema(cultura.id)} titulo={videosDoTema(cultura.id).length > 1 ? 'Vídeos' : 'Vídeo'} />
   </section>
 
   <div class="container section">

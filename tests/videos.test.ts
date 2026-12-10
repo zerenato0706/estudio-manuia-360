@@ -34,3 +34,12 @@ test('cada vídeo aparece também na página do seu tema', () => {
   expect(loadPage('/portfolio/amendoim/')(`main [data-video="${AMENDOIM}"]`)).toHaveLength(1);
   expect(loadPage('/servicos/industria/')(`main [data-video="${HIDROVIA}"]`)).toHaveLength(1);
 });
+
+test('título no plural quando a página tem mais de um vídeo', () => {
+  const titulos = (url: string) => {
+    const $ = loadPage(url);
+    return $('main h2').toArray().map((h) => $(h).text().trim());
+  };
+  expect(titulos('/portfolio/hidrovia-tiete/')).toContain('Vídeos');
+  expect(titulos('/portfolio/amendoim/')).toContain('Vídeo');
+});

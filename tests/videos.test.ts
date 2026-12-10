@@ -2,16 +2,17 @@ import { expect, test } from 'vitest';
 import { loadPage } from './helpers/dist';
 
 const AMENDOIM = 'GbWhRhuIcgw';
+const COMBOIO = 'A3obAHk4mGE';
 const HIDROVIA = '6znT9DJfk-E';
 const CANA = 'jPw-hqYNonk';
 const CAFE_COLHEITA = '1Oa7QDcnSEg';
 const CAFE_TRATOR = 'fgReEvqUKlU';
 
-test('página de vídeo mostra os 5 vídeos, amendoim primeiro e trator por último', () => {
+test('página de vídeo mostra os 6 vídeos, amendoim primeiro e trator por último', () => {
   const $ = loadPage('/servicos/video-e-drone/');
   expect($('main').text()).toContain('Trechos de captação');
   const ids = $('main [data-video]').toArray().map((el) => $(el).attr('data-video'));
-  expect(ids).toEqual([AMENDOIM, HIDROVIA, CANA, CAFE_COLHEITA, CAFE_TRATOR]);
+  expect(ids).toEqual([AMENDOIM, COMBOIO, HIDROVIA, CANA, CAFE_COLHEITA, CAFE_TRATOR]);
 });
 
 test('vídeo começa como capa com botão de play, sem carregar o YouTube', () => {
@@ -28,6 +29,8 @@ test('vídeo começa como capa com botão de play, sem carregar o YouTube', () =
 test('cada vídeo aparece também na página do seu tema', () => {
   expect(loadPage('/portfolio/cana-de-acucar/')(`main [data-video="${CANA}"]`)).toHaveLength(1);
   expect(loadPage('/portfolio/hidrovia-tiete/')(`main [data-video="${HIDROVIA}"]`)).toHaveLength(1);
+  expect(loadPage('/portfolio/hidrovia-tiete/')(`main [data-video="${COMBOIO}"]`)).toHaveLength(1);
+  expect(loadPage('/servicos/industria/')(`main [data-video="${COMBOIO}"]`)).toHaveLength(1);
   expect(loadPage('/portfolio/amendoim/')(`main [data-video="${AMENDOIM}"]`)).toHaveLength(1);
   expect(loadPage('/servicos/industria/')(`main [data-video="${HIDROVIA}"]`)).toHaveLength(1);
 });

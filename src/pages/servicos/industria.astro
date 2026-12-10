@@ -48,5 +48,5 @@ import { videosDoTema } from '../../config/videos';
     imagem é publicada no portfólio sem a sua autorização.
   </p>
 
-  <VideoGaleria slot="depois" videos={videosDoTema('hidrovia-tiete')} titulo="Vídeos: logística na hidrovia Tietê" />
+  <VideoGaleria slot="depois" videos={videosDoTema('hidrovia-tiete')} titulo={`${videosDoTema('hidrovia-tiete').length > 1 ? 'Vídeos' : 'Vídeo'}: logística na hidrovia Tietê`} />
 </ServicoLayout>

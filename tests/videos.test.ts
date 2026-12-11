@@ -35,16 +35,16 @@ test('cada vídeo aparece também na página do seu tema', () => {
   expect(loadPage('/servicos/industria/')(`main [data-video="${HIDROVIA}"]`)).toHaveLength(1);
 });
 
-test('título no plural quando a página tem mais de um vídeo', () => {
+test('título da seção de vídeos sempre no plural', () => {
   const titulos = (url: string) => {
     const $ = loadPage(url);
     return $('main h2').toArray().map((h) => $(h).text().trim());
   };
-  // Um vídeo: "Vídeo"; dois ou mais: "Vídeos".
   for (const url of ['/portfolio/hidrovia-tiete/', '/portfolio/amendoim/', '/portfolio/cana-de-acucar/']) {
-    const n = loadPage(url)('main [data-video]').length;
-    expect(titulos(url)).toContain(n > 1 ? 'Vídeos' : 'Vídeo');
+    expect(titulos(url)).toContain('Vídeos');
+    expect(titulos(url)).not.toContain('Vídeo');
   }
+  expect(titulos('/servicos/industria/')).toContain('Vídeos: logística na hidrovia Tietê');
 });
 
 test('o comboio corrigido diz três chatas e não aparece a versão antiga', () => {

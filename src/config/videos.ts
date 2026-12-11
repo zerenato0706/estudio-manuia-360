@@ -5,6 +5,7 @@ import capaCafeTrator from '../assets/fotos/videos/fgReEvqUKlU.jpg';
 // Quadro do próprio vídeo, sem o texto da miniatura do YouTube.
 import capaHidrovia from '../assets/fotos/videos/6znT9DJfk-E.jpg';
 import capaAmendoim from '../assets/fotos/videos/GbWhRhuIcgw.jpg';
+import capaComboio from '../assets/fotos/videos/iiYDHxo4BgI.jpg';
 
 export interface Video {
   /** ID do vídeo no YouTube (canal estudiomanuia360). */
@@ -26,6 +27,14 @@ export const videos: Video[] = [
     capa: capaAmendoim,
     alt: 'Trator com pulverizador de barras abertas avançando sobre a lavoura de amendoim, visto do alto, capa do vídeo',
     temas: ['amendoim'],
+  },
+  {
+    id: 'iiYDHxo4BgI',
+    titulo: 'Anatomia de um comboio',
+    descricao: 'Um empurrador e três chatas, em dois grupos, vistos do alto no Rio Tietê, em Bariri (SP), com narração e dados na tela. 67 s, captado em 4K.',
+    capa: capaComboio,
+    alt: 'Empurrador e três chatas de um comboio de grãos navegando no Rio Tietê entre margens de mata, vistos de cima, capa do vídeo',
+    temas: ['hidrovia-tiete'],
   },
   {
     id: '6znT9DJfk-E',

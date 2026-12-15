@@ -67,7 +67,8 @@ Tours de teste para clientes (fora da galeria): acrescente a pasta em `src/confi
 ### Datas
 
 - [ ] Renovar o domínio no Registro.br até **04/02/2027**.
-- [ ] Desligar a renovação automática da Hostinger antes de **24/02/2027**, depois de guardar o backup em dois lugares (`D:\Backups\Hostinger-2026-12` + HD externo ou nuvem). Ao cancelar, apague no Cloudflare os registros que ainda apontam para a Hostinger (`ftp`, `autoconfig`, `autodiscover` e `hostingermail-*._domainkey`).
+- [x] Renovação automática da Hostinger desligada em 15/12/2026; o plano expira em **10/03/2027**. Backup verificado em `D:\Backups\Hostinger-2026-12`, no HD externo e no Google Drive.
+- [ ] Depois de 10/03/2027: apagar no Cloudflare os registros que ainda apontam para a Hostinger (`ftp`, `autoconfig`, `autodiscover` e `hostingermail-*._domainkey`).
 
 ## Pendências de conteúdo
 

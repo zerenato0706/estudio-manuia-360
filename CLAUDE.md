@@ -32,4 +32,4 @@ Detalhes técnicos do Astro e do servidor de desenvolvimento: @AGENTS.md
 ## Datas que o dono precisa cumprir
 
 - Renovar o domínio no Registro.br até **04/02/2027**.
-- Desligar a renovação automática da Hostinger antes de **24/02/2027** (depois de guardar o backup em dois lugares) e então apagar do DNS os registros que ainda apontam para a Hostinger.
+- Hostinger: renovação automática desligada em 15/12/2026; o plano expira em **10/03/2027**. Depois disso, apagar do DNS os registros que ainda apontam para a Hostinger. Backup em `D:\Backups\Hostinger-2026-12`, no HD externo e no Google Drive.

@@ -4,16 +4,17 @@ import { loadPage } from './helpers/dist';
 const AMENDOIM = 'GbWhRhuIcgw';
 const COMBOIO = 'iiYDHxo4BgI';
 const HIDROVIA = '6znT9DJfk-E';
-const CANA = 'jPw-hqYNonk';
+const CANA = 'TLgEbwNYGCQ';
+const CANA_ANTIGO = 'jPw-hqYNonk';
 const CAFE_CAMINHO = 'RY7ghzVgIiQ';
 const CAFE_COLHEITA = '1Oa7QDcnSEg';
 const CAFE_TRATOR = 'fgReEvqUKlU';
 
-test('página de vídeo mostra os 5 vídeos, o do café primeiro e o de cana por último', () => {
+test('página de vídeo mostra os 5 vídeos, o de cana primeiro e o da hidrovia por último', () => {
   const $ = loadPage('/servicos/video-e-drone/');
   expect($('main').text()).toContain('Trechos de captação');
   const ids = $('main [data-video]').toArray().map((el) => $(el).attr('data-video'));
-  expect(ids).toEqual([CAFE_CAMINHO, AMENDOIM, COMBOIO, HIDROVIA, CANA]);
+  expect(ids).toEqual([CANA, CAFE_CAMINHO, AMENDOIM, COMBOIO, HIDROVIA]);
 });
 
 test('vídeo começa como capa com botão de play, sem carregar o YouTube', () => {
@@ -65,4 +66,12 @@ test('o comboio corrigido diz três chatas e não aparece a versão antiga', () 
 test('os dois trechos antigos de café saíram do site', () => {
   const $ = loadPage('/servicos/video-e-drone/');
   for (const id of [CAFE_COLHEITA, CAFE_TRATOR]) expect($.html()).not.toContain(id);
+});
+
+test('o vídeo novo da cana tomou o lugar do antigo, sem citar o município', () => {
+  for (const url of ['/servicos/video-e-drone/', '/portfolio/cana-de-acucar/']) {
+    const $ = loadPage(url);
+    expect($.html()).not.toContain(CANA_ANTIGO);
+    expect($(`main [data-video="${CANA}"]`).text()).not.toContain('Bariri');
+  }
 });

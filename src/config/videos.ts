@@ -1,5 +1,5 @@
 import type { ImageMetadata } from 'astro';
-import capaCana from '../assets/fotos/videos/jPw-hqYNonk.jpg';
+import capaCana from '../assets/fotos/videos/TLgEbwNYGCQ.jpg';
 // Quadro do próprio vídeo, sem o texto da miniatura do YouTube.
 import capaHidrovia from '../assets/fotos/videos/6znT9DJfk-E.jpg';
 import capaAmendoim from '../assets/fotos/videos/GbWhRhuIcgw.jpg';
@@ -19,6 +19,14 @@ export interface Video {
 
 /** Vídeos, na ordem da galeria da página de vídeo. */
 export const videos: Video[] = [
+  {
+    id: 'TLgEbwNYGCQ',
+    titulo: 'Cana-de-açúcar: a colheita vista do alto',
+    descricao: 'Colhedora e transbordo lado a lado, no mesmo passo, no interior de São Paulo, com narração e dados da safra na tela. 66 s, captado em 4K.',
+    capa: capaCana,
+    alt: 'Colhedora de cana despejando no transbordo puxado por trator, na borda do canavial, vistos de cima, capa do vídeo',
+    temas: ['cana-de-acucar'],
+  },
   {
     id: 'RY7ghzVgIiQ',
     titulo: 'Café: o caminho da colheita',
@@ -50,14 +58,6 @@ export const videos: Video[] = [
     capa: capaHidrovia,
     alt: 'Empurrador e três barcaças carregadas de cana subindo o Rio Tietê, vistos do alto, capa do vídeo da hidrovia',
     temas: ['hidrovia-tiete'],
-  },
-  {
-    id: 'jPw-hqYNonk',
-    titulo: 'Colheita mecanizada de cana',
-    descricao: 'Vista a 90° da colhedora e do transbordo trabalhando lado a lado. 36 s, captado em 4K.',
-    capa: capaCana,
-    alt: 'Colhedora e trator com transbordo vistos de cima na colheita de cana, capa do vídeo',
-    temas: ['cana-de-acucar'],
   },
 ];
 

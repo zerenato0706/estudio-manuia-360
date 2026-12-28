@@ -9,11 +9,11 @@ const CAFE_CAMINHO = 'RY7ghzVgIiQ';
 const CAFE_COLHEITA = '1Oa7QDcnSEg';
 const CAFE_TRATOR = 'fgReEvqUKlU';
 
-test('página de vídeo mostra os 7 vídeos, o do café primeiro e trator por último', () => {
+test('página de vídeo mostra os 5 vídeos, o do café primeiro e o de cana por último', () => {
   const $ = loadPage('/servicos/video-e-drone/');
   expect($('main').text()).toContain('Trechos de captação');
   const ids = $('main [data-video]').toArray().map((el) => $(el).attr('data-video'));
-  expect(ids).toEqual([CAFE_CAMINHO, AMENDOIM, COMBOIO, HIDROVIA, CANA, CAFE_COLHEITA, CAFE_TRATOR]);
+  expect(ids).toEqual([CAFE_CAMINHO, AMENDOIM, COMBOIO, HIDROVIA, CANA]);
 });
 
 test('vídeo começa como capa com botão de play, sem carregar o YouTube', () => {
@@ -60,4 +60,9 @@ test('o comboio corrigido diz três chatas e não aparece a versão antiga', () 
   expect($('main').text()).toContain('três chatas');
   expect($('main').text()).not.toContain('quatro chatas');
   expect($('main [data-video="A3obAHk4mGE"]')).toHaveLength(0);
+});
+
+test('os dois trechos antigos de café saíram do site', () => {
+  const $ = loadPage('/servicos/video-e-drone/');
+  for (const id of [CAFE_COLHEITA, CAFE_TRATOR]) expect($.html()).not.toContain(id);
 });

@@ -1,7 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import capaCana from '../assets/fotos/videos/jPw-hqYNonk.jpg';
-import capaCafeColheita from '../assets/fotos/videos/1Oa7QDcnSEg.jpg';
-import capaCafeTrator from '../assets/fotos/videos/fgReEvqUKlU.jpg';
 // Quadro do próprio vídeo, sem o texto da miniatura do YouTube.
 import capaHidrovia from '../assets/fotos/videos/6znT9DJfk-E.jpg';
 import capaAmendoim from '../assets/fotos/videos/GbWhRhuIcgw.jpg';
@@ -60,22 +58,6 @@ export const videos: Video[] = [
     capa: capaCana,
     alt: 'Colhedora e trator com transbordo vistos de cima na colheita de cana, capa do vídeo',
     temas: ['cana-de-acucar'],
-  },
-  {
-    id: '1Oa7QDcnSEg',
-    titulo: 'Colheita mecanizada de café',
-    descricao: 'Colhedora puxada por trator entre as ruas de café. 16 s, captado em 4K.',
-    capa: capaCafeColheita,
-    alt: 'Colhedora laranja entre as ruas de café vista do alto, capa do vídeo',
-    temas: [],
-  },
-  {
-    id: 'fgReEvqUKlU',
-    titulo: 'Trator entre ruas de café',
-    descricao: 'Manutenção entre as ruas de café, com redemoinhos de poeira. 36 s, captado em 4K.',
-    capa: capaCafeTrator,
-    alt: 'Trator trabalhando entre ruas de café em terra vermelha, visto de cima, capa do vídeo',
-    temas: [],
   },
 ];
 

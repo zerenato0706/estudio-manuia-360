@@ -41,6 +41,7 @@ test('vídeo do café fica só na página de vídeos, fora da página do projeto
   const $ = loadPage('/servicos/video-e-drone/');
   expect($('main').text()).toContain('Batatais (SP)');
   expect($('main').text()).not.toContain('sem edição');
+  expect($('main').text()).not.toContain('trechos brutos');
   expect(loadPage('/projetos/cafe/')('main [data-video]')).toHaveLength(0);
 });
 

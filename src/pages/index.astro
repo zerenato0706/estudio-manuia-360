@@ -4,6 +4,8 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import GoogleRating from '../components/GoogleRating.astro';
 import ContactCta from '../components/ContactCta.astro';
+import VideoGaleria from '../components/VideoGaleria.astro';
+import { videosDestaque } from '../config/videos';
 import { site } from '../config/site';
 import hero from '../assets/fotos/culturas/cana-de-acucar/02-cana-vista-aerea-tratores-transbordos.jpg';
 
@@ -76,6 +78,9 @@ const servicos = [
       <h2><a href={`/projetos/${livro.id}/`}>{livro.data.title}</a></h2>
       <p class="muted">{livro.data.resumo}</p>
       <a class="btn btn--ghost" href={`/projetos/${livro.id}/`}>Conhecer o livro</a>
+      <p class="livro__bastidores">
+        <a href="/diario/2026-11-bastidores-do-livro-da-cana/">Ler os bastidores das fotografias →</a>
+      </p>
     </div>
   </section>
 
@@ -95,6 +100,11 @@ const servicos = [
     }
   </section>
   <p class="container faixa__link"><a href="/portfolio/">Ver o portfólio completo →</a></p>
+
+  <div class="container">
+    <VideoGaleria videos={videosDestaque} titulo="O campo em movimento" texto="Vídeos em 4K captados com drone, com narração e dados na tela." />
+    <p class="faixa__link"><a href="/videos/">Ver todos os vídeos →</a></p>
+  </div>
 
   <section class="container section">
     <span class="kicker">Serviços</span>
@@ -190,6 +200,11 @@ const servicos = [
 
   .livro h2 a:hover {
     color: var(--accent-light);
+  }
+
+  .livro__bastidores {
+    margin: 1.25rem 0 0;
+    font-size: 0.9375rem;
   }
 
   .faixa {

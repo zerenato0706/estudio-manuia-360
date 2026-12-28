@@ -57,3 +57,6 @@ fotos:
 O convite para o projeto veio a partir de imagens que a autora encontrou em bancos de imagens internacionais. Ao longo das saídas a campo pela região de Ribeirão Preto, as fotografias foram feitas em solo e com drone, buscando mostrar a escala da produção e, ao mesmo tempo, os detalhes que passam despercebidos.
 
 José Renato Slompo é um dos fotógrafos do livro: 39 das imagens publicadas são dele. As demais são de Mailson Pignata e de empresas do setor. É o primeiro volume de uma série sobre as culturas do agro brasileiro — o próximo é sobre o café.
+
+
+Veja como as imagens foram feitas nos [bastidores das fotografias](/diario/2026-11-bastidores-do-livro-da-cana/).

@@ -62,4 +62,6 @@ export const videos: Video[] = [
 ];
 
 export const videosDoTema = (slug: string) => videos.filter((v) => v.temas.includes(slug));
+/** Amostra de agro e logística para a home e o serviço de vídeo. */
+export const videosDestaque = videos.filter((v) => ['TLgEbwNYGCQ', 'iiYDHxo4BgI'].includes(v.id));
 export const videoPorId = (id: string) => videos.find((v) => v.id === id);

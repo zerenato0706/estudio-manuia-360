@@ -18,9 +18,9 @@ export function buildNav(culturas: CulturaNavInput[]): NavItem[] {
   return [
     { label: 'Serviços', href: '/servicos/' },
     { label: 'Portfólio', href: '/portfolio/', children: publicadas.length ? publicadas : undefined },
+    { label: 'Vídeos', href: '/videos/' },
     { label: 'Projetos', href: '/projetos/' },
     { label: 'Tours 360°', href: '/tours/' },
-    { label: 'Diário de campo', href: '/diario/' },
     { label: 'Sobre', href: '/sobre/' },
     { label: 'Contato', href: '/contato/' },
   ];

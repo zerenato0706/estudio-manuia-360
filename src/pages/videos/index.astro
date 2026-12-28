@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import VideoGaleria from '../../components/VideoGaleria.astro';
+import ContactCta from '../../components/ContactCta.astro';
+import { videos } from '../../config/videos';
+---
+
+<BaseLayout
+  title="Vídeos com drone do agro e da logística"
+  description="Vídeos em 4K captados com drone pelo Estúdio Manuia 360: colheita da cana e do café, amendoim e comboios da hidrovia Tietê-Paraná, com narração e dados na tela."
+  image={videos[0].capa}
+>
+  <header class="container page-header">
+    <span class="kicker">Vídeos</span>
+    <h1>Vídeos</h1>
+    <p>
+      O campo e a logística vistos do alto, em 4K, com narração e dados na tela. Captação e edição
+      minhas. Para fazer o seu, veja o serviço de{' '}
+      <a href="/servicos/video-e-drone/">vídeos e imagens aéreas com drone</a>.
+    </p>
+  </header>
+
+  <div class="container">
+    <VideoGaleria videos={videos} semTitulo />
+  </div>
+
+  <ContactCta title="Quer um vídeo assim da sua operação?" />
+</BaseLayout>

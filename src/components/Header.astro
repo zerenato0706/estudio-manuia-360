@@ -216,6 +216,21 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
     font-size: 0.875rem;
   }
 
+  .nav__link {
+    white-space: nowrap;
+  }
+
+  /* Notebook pequeno: menos espaço entre os itens para caber em uma linha. */
+  @media (min-width: 1021px) and (max-width: 1140px) {
+    .nav__list {
+      gap: 1.1rem;
+    }
+
+    .nav__link {
+      letter-spacing: 0.1em;
+    }
+  }
+
   /* No computador o submenu abre ao passar o mouse ou com o foco do teclado. */
   @media (min-width: 1021px) {
     .nav__item--has-children:hover .nav__sub,

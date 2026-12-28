@@ -2,7 +2,7 @@
 import ServicoLayout from '../../layouts/ServicoLayout.astro';
 import img from '../../assets/fotos/culturas/soja/soja-arvore-drone-estrada.jpg';
 import VideoGaleria from '../../components/VideoGaleria.astro';
-import { videos } from '../../config/videos';
+import { videosDestaque } from '../../config/videos';
 ---
 
 <ServicoLayout
@@ -44,10 +44,12 @@ import { videos } from '../../config/videos';
     reduz custo e deslocamento — basta combinar antes o que será usado em cada formato.
   </p>
 
-  <VideoGaleria
-    slot="depois"
-    videos={videos}
-    titulo="Trechos de captação"
-    texto="Vídeos captados com drone em 4K. Clique para assistir."
-  />
+  <Fragment slot="depois">
+    <VideoGaleria
+      videos={videosDestaque}
+      titulo="Exemplos do trabalho"
+      texto="Vídeos captados com drone em 4K. Clique para assistir."
+    />
+    <p style="margin-top: 1.75rem"><a href="/videos/">Ver todos os vídeos →</a></p>
+  </Fragment>
 </ServicoLayout>

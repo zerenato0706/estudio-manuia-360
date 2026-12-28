@@ -6,15 +6,19 @@ interface Props {
   videos: Video[];
   titulo?: string;
   texto?: string;
+  /** Âncora da seção, para links como #videos. */
+  id?: string;
+  /** Esconde o título quando a página já tem um igual. */
+  semTitulo?: boolean;
 }
 
-const { videos, titulo = 'Vídeos', texto } = Astro.props;
+const { videos, titulo = 'Vídeos', texto, id, semTitulo = false } = Astro.props;
 ---
 
 {
   videos.length > 0 && (
-    <section class="videos" aria-label={titulo}>
-      <h2>{titulo}</h2>
+    <section id={id} class:list={['videos', { 'videos--topo': semTitulo }]} aria-label={titulo}>
+      {!semTitulo && <h2>{titulo}</h2>}
       {texto && <p class="muted">{texto}</p>}
       <div class:list={['videos__grade', { 'videos__grade--um': videos.length === 1 }]}>
         {videos.map((v) => (
@@ -28,6 +32,10 @@ const { videos, titulo = 'Vídeos', texto } = Astro.props;
 <style>
   .videos {
     margin-top: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  .videos--topo {
+    margin-top: 0;
   }
 
   .videos h2 {

@@ -10,15 +10,40 @@ const CAFE_CAMINHO = 'RY7ghzVgIiQ';
 const CAFE_COLHEITA = '1Oa7QDcnSEg';
 const CAFE_TRATOR = 'fgReEvqUKlU';
 
-test('página de vídeo mostra os 5 vídeos, o de cana primeiro e o da hidrovia por último', () => {
-  const $ = loadPage('/servicos/video-e-drone/');
-  expect($('main').text()).toContain('Trechos de captação');
+test('página Vídeos mostra os 5 vídeos, o de cana primeiro e o da hidrovia por último', () => {
+  const $ = loadPage('/videos/');
+  expect($('main h1').text().trim()).toBe('Vídeos');
   const ids = $('main [data-video]').toArray().map((el) => $(el).attr('data-video'));
   expect(ids).toEqual([CANA, CAFE_CAMINHO, AMENDOIM, COMBOIO, HIDROVIA]);
+  expect($('main a[href="/servicos/video-e-drone/"]').length).toBeGreaterThan(0);
+});
+
+test('serviço de vídeo mostra só dois exemplos e leva à página Vídeos', () => {
+  const $ = loadPage('/servicos/video-e-drone/');
+  const ids = $('main [data-video]').toArray().map((el) => $(el).attr('data-video'));
+  expect(ids).toEqual([CANA, COMBOIO]);
+  expect($('main a[href="/videos/"]').length).toBeGreaterThan(0);
+});
+
+test('home destaca dois vídeos (agro e logística) e leva à página Vídeos', () => {
+  const $ = loadPage('/');
+  const ids = $('main [data-video]').toArray().map((el) => $(el).attr('data-video'));
+  expect(ids).toEqual([CANA, COMBOIO]);
+  expect($('main a[href="/videos/"]').length).toBeGreaterThan(0);
+  expect($('main iframe')).toHaveLength(0);
+});
+
+test('portfólio com vídeo tem atalho no topo; sem vídeo, não tem', () => {
+  for (const url of ['/portfolio/cana-de-acucar/', '/portfolio/amendoim/', '/portfolio/hidrovia-tiete/']) {
+    const $ = loadPage(url);
+    expect($('main .page-header a[href="#videos"]'), url).toHaveLength(1);
+    expect($('main #videos [data-video]').length, url).toBeGreaterThan(0);
+  }
+  expect(loadPage('/portfolio/soja/')('a[href="#videos"]')).toHaveLength(0);
 });
 
 test('vídeo começa como capa com botão de play, sem carregar o YouTube', () => {
-  const $ = loadPage('/servicos/video-e-drone/');
+  const $ = loadPage('/videos/');
   expect($('main iframe')).toHaveLength(0);
   const v = $(`main [data-video="${HIDROVIA}"]`);
   expect(v.find('button').attr('aria-label')).toMatch(/^Assistir ao vídeo: /);
@@ -38,7 +63,7 @@ test('cada vídeo aparece também na página do seu tema', () => {
 });
 
 test('vídeo do café fica só na página de vídeos, fora da página do projeto do livro', () => {
-  const $ = loadPage('/servicos/video-e-drone/');
+  const $ = loadPage('/videos/');
   expect($('main').text()).toContain('Batatais (SP)');
   expect($('main').text()).not.toContain('sem edição');
   expect($('main').text()).not.toContain('trechos brutos');
@@ -58,19 +83,19 @@ test('título da seção de vídeos sempre no plural', () => {
 });
 
 test('o comboio corrigido diz três chatas e não aparece a versão antiga', () => {
-  const $ = loadPage('/servicos/video-e-drone/');
+  const $ = loadPage('/videos/');
   expect($('main').text()).toContain('três chatas');
   expect($('main').text()).not.toContain('quatro chatas');
   expect($('main [data-video="A3obAHk4mGE"]')).toHaveLength(0);
 });
 
 test('os dois trechos antigos de café saíram do site', () => {
-  const $ = loadPage('/servicos/video-e-drone/');
+  const $ = loadPage('/videos/');
   for (const id of [CAFE_COLHEITA, CAFE_TRATOR]) expect($.html()).not.toContain(id);
 });
 
 test('o vídeo novo da cana tomou o lugar do antigo, sem citar o município', () => {
-  for (const url of ['/servicos/video-e-drone/', '/portfolio/cana-de-acucar/']) {
+  for (const url of ['/videos/', '/portfolio/cana-de-acucar/']) {
     const $ = loadPage(url);
     expect($.html()).not.toContain(CANA_ANTIGO);
     expect($(`main [data-video="${CANA}"]`).text()).not.toContain('Bariri');

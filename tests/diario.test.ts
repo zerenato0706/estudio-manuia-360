@@ -22,3 +22,12 @@ test('post tem data, galeria e contato', () => {
   expect($('main [data-gallery] img').length).toBeGreaterThanOrEqual(6);
   expect($('main a[href^="https://wa.me/"]').length).toBeGreaterThan(0);
 });
+
+test('Diário saiu do menu, deu lugar a Vídeos, e segue acessível pela home, pelo livro e pelo rodapé', () => {
+  const $ = loadPage('/');
+  const menu = $('#menu-principal .nav__link').toArray().map((a) => $(a).text().trim());
+  expect(menu).toEqual(['Serviços', 'Portfólio', 'Vídeos', 'Projetos', 'Tours 360°', 'Sobre', 'Contato']);
+  expect($(`main .livro a[href="${POST}"]`)).toHaveLength(1);
+  expect(loadPage('/projetos/brasil-o-poder-da-cana-de-acucar/')(`main a[href="${POST}"]`).length).toBeGreaterThan(0);
+  expect($('footer a[href="/diario/"]')).toHaveLength(1);
+});

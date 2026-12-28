@@ -25,10 +25,10 @@ test('serviço de vídeo mostra só dois exemplos e leva à página Vídeos', ()
   expect($('main a[href="/videos/"]').length).toBeGreaterThan(0);
 });
 
-test('home destaca dois vídeos (agro e logística) e leva à página Vídeos', () => {
+test('home destaca três vídeos (cana, café e comboio) e leva à página Vídeos', () => {
   const $ = loadPage('/');
   const ids = $('main [data-video]').toArray().map((el) => $(el).attr('data-video'));
-  expect(ids).toEqual([CANA, COMBOIO]);
+  expect(ids).toEqual([CANA, CAFE_CAMINHO, COMBOIO]);
   expect($('main a[href="/videos/"]').length).toBeGreaterThan(0);
   expect($('main iframe')).toHaveLength(0);
 });
@@ -62,7 +62,7 @@ test('cada vídeo aparece também na página do seu tema', () => {
   expect(loadPage('/servicos/industria/')(`main [data-video="${HIDROVIA}"]`)).toHaveLength(1);
 });
 
-test('vídeo do café fica só na página de vídeos, fora da página do projeto do livro', () => {
+test('vídeo do café fica fora da página do projeto do livro', () => {
   const $ = loadPage('/videos/');
   expect($('main').text()).toContain('Batatais (SP)');
   expect($('main').text()).not.toContain('sem edição');

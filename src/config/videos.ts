@@ -5,6 +5,7 @@ import capaCafeTrator from '../assets/fotos/videos/fgReEvqUKlU.jpg';
 // Quadro do próprio vídeo, sem o texto da miniatura do YouTube.
 import capaHidrovia from '../assets/fotos/videos/6znT9DJfk-E.jpg';
 import capaAmendoim from '../assets/fotos/videos/GbWhRhuIcgw.jpg';
+import capaCafeCaminho from '../assets/fotos/videos/RY7ghzVgIiQ.jpg';
 import capaComboio from '../assets/fotos/videos/iiYDHxo4BgI.jpg';
 
 export interface Video {
@@ -20,6 +21,14 @@ export interface Video {
 
 /** Vídeos, na ordem da galeria da página de vídeo. */
 export const videos: Video[] = [
+  {
+    id: 'RY7ghzVgIiQ',
+    titulo: 'Café: o caminho da colheita',
+    descricao: 'Colheita mecanizada em Batatais (SP), da entrada na linha à carreta, com narração e dados na tela. 67 s, captado em 4K.',
+    capa: capaCafeCaminho,
+    alt: 'Colhedora laranja e trator trabalhando sobre as linhas de café, vistos de cima, capa do vídeo',
+    temas: [],
+  },
   {
     id: 'GbWhRhuIcgw',
     titulo: 'Amendoim: a pulverização vista do alto',
